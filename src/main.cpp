@@ -5,6 +5,8 @@
 #include <QSurfaceFormat>
 #include <QtQuickControls2/QQuickStyle>
 
+#include "LanguageManager.h"
+
 int main(int argc, char* argv[]) {
     QSurfaceFormat format;
     format.setVersion(3, 3);
@@ -17,6 +19,8 @@ int main(int argc, char* argv[]) {
 
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("3D Constructor"));
+    app.setOrganizationName(QStringLiteral("VE"));
+    LanguageManager::instance()->loadInitialLanguage();
     QQuickStyle::setStyle(QStringLiteral("Fusion"));
 
     QQmlApplicationEngine engine;

@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+#include "Message.h"
 #include "Vec.h"
 
 enum class RequestType { Cube, Sphere, Cylinder, Torus, Star2D };
@@ -30,13 +31,14 @@ struct PropValue {
 
 struct PropertyDesc {
     std::string key;
-    std::string label;
     PropKind kind = PropKind::Float;
     std::string group;  // "common" | "shape" | "scene"
     float min = -1.0e6f;
     float max = 1.0e6f;
     float step = 0.1f;
 };
+
+inline std::string propertyLabelKey(const std::string& key) { return "property." + key; }
 
 bool sanitizeValue(PropValue& value, const PropertyDesc& desc);
 
@@ -83,7 +85,8 @@ private:
 using RequestPtr = std::shared_ptr<Request>;
 
 RequestPtr makeDefaultRequest(RequestType type);
-const char* requestTypeTitle(RequestType type);
+const char* requestTypeKey(RequestType type);
+void setDefaultNameResolver(Message::Resolver resolver);
 const std::vector<RequestType>& allRequestTypes();
 bool requestTypeFromName(const std::string& typeName, RequestType& out);
 

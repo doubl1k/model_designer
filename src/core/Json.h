@@ -1,14 +1,15 @@
 #pragma once
 
-#include <stdexcept>
 #include <string>
 #include <vector>
 
+#include "Message.h"
+
 namespace json {
 
-class JsonError : public std::runtime_error {
+class JsonError : public LocalizedError {
 public:
-    using std::runtime_error::runtime_error;
+    using LocalizedError::LocalizedError;
 };
 
 class Value {

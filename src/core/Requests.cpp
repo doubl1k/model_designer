@@ -10,7 +10,20 @@ int nextRequestId() {
     static int next = 1;
     return next++;
 }
+
+Message::Resolver& nameResolver() {
+    static Message::Resolver resolver;
+    return resolver;
+}
+
+// Имя по умолчанию сохраняется в файле, поэтому переводится сразу при создании
+std::string defaultName(const char* typeKey, int index) {
+    const Message::Resolver& resolve = nameResolver();
+    return (resolve ? resolve(typeKey) : std::string(typeKey)) + " #" + std::to_string(index);
+}
 }  // namespace
+
+void setDefaultNameResolver(Message::Resolver resolver) { nameResolver() = std::move(resolver); }
 
 Request::Request(std::optional<Vec3> coordinates, std::optional<Vec3> rotation,
                  std::optional<Vec3> rotationSpeed, std::optional<Vec4> color, std::string name)
@@ -24,7 +37,7 @@ Request::Request(std::optional<Vec3> coordinates, std::optional<Vec3> rotation,
 CubeRequest::CubeRequest(std::optional<float> side, std::optional<Vec3> coordinates,
                          std::optional<Vec3> rotation, std::optional<Vec3> rotationSpeed,
                          std::optional<Vec4> color)
-    : Request(coordinates, rotation, rotationSpeed, color, "Куб #" + std::to_string(++count_)) {
+    : Request(coordinates, rotation, rotationSpeed, color, defaultName("shape.cube", ++count_)) {
     if (side) this->side = *side;
 }
 
@@ -32,7 +45,7 @@ CylinderRequest::CylinderRequest(std::optional<float> r, std::optional<float> h,
                                  std::optional<int> segments, std::optional<Vec3> coordinates,
                                  std::optional<Vec3> rotation, std::optional<Vec3> rotationSpeed,
                                  std::optional<Vec4> color)
-    : Request(coordinates, rotation, rotationSpeed, color, "Цилиндр #" + std::to_string(++count_)) {
+    : Request(coordinates, rotation, rotationSpeed, color, defaultName("shape.cylinder", ++count_)) {
     if (r) R = *r;
     if (h) H = *h;
     if (segments) this->segments = *segments;
@@ -42,7 +55,7 @@ SphereRequest::SphereRequest(std::optional<float> r, std::optional<int> slices,
                              std::optional<int> stacks, std::optional<Vec3> coordinates,
                              std::optional<Vec3> rotation, std::optional<Vec3> rotationSpeed,
                              std::optional<Vec4> color)
-    : Request(coordinates, rotation, rotationSpeed, color, "Сфера #" + std::to_string(++count_)) {
+    : Request(coordinates, rotation, rotationSpeed, color, defaultName("shape.sphere", ++count_)) {
     if (r) R = *r;
     if (slices) this->slices = *slices;
     if (stacks) this->stacks = *stacks;
@@ -52,7 +65,7 @@ TorusRequest::TorusRequest(std::optional<float> bigR, std::optional<float> small
                            std::optional<int> segments, std::optional<int> sides,
                            std::optional<Vec3> coordinates, std::optional<Vec3> rotation,
                            std::optional<Vec3> rotationSpeed, std::optional<Vec4> color)
-    : Request(coordinates, rotation, rotationSpeed, color, "Тор #" + std::to_string(++count_)) {
+    : Request(coordinates, rotation, rotationSpeed, color, defaultName("shape.torus", ++count_)) {
     if (bigR) R = *bigR;
     if (smallR) r = *smallR;
     if (segments) this->segments = *segments;
@@ -63,7 +76,7 @@ Star2DRequest::Star2DRequest(std::optional<float> outerRadius, std::optional<flo
                              std::optional<float> thickness, std::optional<int> points,
                              std::optional<Vec3> coordinates, std::optional<Vec3> rotation,
                              std::optional<Vec3> rotationSpeed, std::optional<Vec4> color)
-    : Request(coordinates, rotation, rotationSpeed, color, "Звезда #" + std::to_string(++count_)) {
+    : Request(coordinates, rotation, rotationSpeed, color, defaultName("shape.star2d", ++count_)) {
     if (outerRadius) this->outerRadius = *outerRadius;
     if (innerRadius) this->innerRadius = *innerRadius;
     if (thickness) this->thickness = *thickness;
@@ -72,11 +85,9 @@ Star2DRequest::Star2DRequest(std::optional<float> outerRadius, std::optional<flo
 
 namespace {
 
-PropertyDesc desc(const char* key, const char* label, PropKind kind, const char* group, float min, float max,
-                  float step) {
+PropertyDesc desc(const char* key, PropKind kind, const char* group, float min, float max, float step) {
     PropertyDesc d;
     d.key = key;
-    d.label = label;
     d.kind = kind;
     d.group = group;
     d.min = min;
@@ -85,21 +96,21 @@ PropertyDesc desc(const char* key, const char* label, PropKind kind, const char*
     return d;
 }
 
-PropertyDesc shapeFloat(const char* key, const char* label, float min = 0.01f, float max = 1000.0f) {
-    return desc(key, label, PropKind::Float, "shape", min, max, 0.1f);
+PropertyDesc shapeFloat(const char* key, float min = 0.01f, float max = 1000.0f) {
+    return desc(key, PropKind::Float, "shape", min, max, 0.1f);
 }
-PropertyDesc shapeInt(const char* key, const char* label, int min, int max) {
-    return desc(key, label, PropKind::Int, "shape", static_cast<float>(min), static_cast<float>(max), 1.0f);
+PropertyDesc shapeInt(const char* key, int min, int max) {
+    return desc(key, PropKind::Int, "shape", static_cast<float>(min), static_cast<float>(max), 1.0f);
 }
 
 const std::vector<PropertyDesc>& commonProperties() {
     static const std::vector<PropertyDesc> props = {
-        desc("name", "Имя", PropKind::Text, "common", 0, 0, 0),
-        desc("position", "Позиция", PropKind::Vec3, "common", -1.0e6f, 1.0e6f, 0.1f),
-        desc("rotation", "Поворот (градусы)", PropKind::Vec3, "common", -1.0e6f, 1.0e6f, 1.0f),
-        desc("rotationSpeed", "Скорость вращения (°/кадр)", PropKind::Vec3, "common", -1000.0f, 1000.0f, 0.1f),
-        desc("scale", "Масштаб", PropKind::Vec3, "common", 0.01f, 1000.0f, 0.1f),
-        desc("color", "Цвет", PropKind::Color, "common", 0.0f, 1.0f, 0.05f),
+        desc("name", PropKind::Text, "common", 0, 0, 0),
+        desc("position", PropKind::Vec3, "common", -1.0e6f, 1.0e6f, 0.1f),
+        desc("rotation", PropKind::Vec3, "common", -1.0e6f, 1.0e6f, 1.0f),
+        desc("rotationSpeed", PropKind::Vec3, "common", -1000.0f, 1000.0f, 0.1f),
+        desc("scale", PropKind::Vec3, "common", 0.01f, 1000.0f, 0.1f),
+        desc("color", PropKind::Color, "common", 0.0f, 1.0f, 0.05f),
     };
     return props;
 }
@@ -201,7 +212,7 @@ std::string Request::geometryKey() const {
 }
 
 // Cube
-std::vector<PropertyDesc> CubeRequest::shapeProperties() const { return {shapeFloat("side", "Сторона")}; }
+std::vector<PropertyDesc> CubeRequest::shapeProperties() const { return {shapeFloat("side")}; }
 bool CubeRequest::getShapeProperty(const std::string& key, PropValue& out) const {
     if (key == "side") out = PropValue::scalar(side);
     else return false;
@@ -213,8 +224,7 @@ void CubeRequest::setShapeProperty(const std::string& key, const PropValue& v) {
 
 // Cylinder
 std::vector<PropertyDesc> CylinderRequest::shapeProperties() const {
-    return {shapeFloat("radius", "Радиус R"), shapeFloat("height", "Высота H"),
-            shapeInt("segments", "Сегменты", 3, 256)};
+    return {shapeFloat("radius"), shapeFloat("height"), shapeInt("segments", 3, 256)};
 }
 bool CylinderRequest::getShapeProperty(const std::string& key, PropValue& out) const {
     if (key == "radius") out = PropValue::scalar(R);
@@ -231,8 +241,7 @@ void CylinderRequest::setShapeProperty(const std::string& key, const PropValue& 
 
 // Sphere
 std::vector<PropertyDesc> SphereRequest::shapeProperties() const {
-    return {shapeFloat("radius", "Радиус R"), shapeInt("slices", "Меридианы", 3, 256),
-            shapeInt("stacks", "Параллели", 2, 256)};
+    return {shapeFloat("radius"), shapeInt("slices", 3, 256), shapeInt("stacks", 2, 256)};
 }
 bool SphereRequest::getShapeProperty(const std::string& key, PropValue& out) const {
     if (key == "radius") out = PropValue::scalar(R);
@@ -249,8 +258,8 @@ void SphereRequest::setShapeProperty(const std::string& key, const PropValue& v)
 
 // Torus
 std::vector<PropertyDesc> TorusRequest::shapeProperties() const {
-    return {shapeFloat("majorRadius", "Большой радиус R"), shapeFloat("minorRadius", "Малый радиус r"),
-            shapeInt("segments", "Сегменты", 3, 256), shapeInt("sides", "Стороны", 3, 256)};
+    return {shapeFloat("majorRadius"), shapeFloat("minorRadius"), shapeInt("segments", 3, 256),
+            shapeInt("sides", 3, 256)};
 }
 bool TorusRequest::getShapeProperty(const std::string& key, PropValue& out) const {
     if (key == "majorRadius") out = PropValue::scalar(R);
@@ -269,8 +278,8 @@ void TorusRequest::setShapeProperty(const std::string& key, const PropValue& v) 
 
 // Star
 std::vector<PropertyDesc> Star2DRequest::shapeProperties() const {
-    return {shapeInt("points", "Вершины", 2, 128), shapeFloat("outerRadius", "Внешний радиус R"),
-            shapeFloat("innerRadius", "Внутренний радиус r"), shapeFloat("thickness", "Толщина")};
+    return {shapeInt("points", 2, 128), shapeFloat("outerRadius"), shapeFloat("innerRadius"),
+            shapeFloat("thickness")};
 }
 bool Star2DRequest::getShapeProperty(const std::string& key, PropValue& out) const {
     if (key == "points") out = PropValue::scalar(static_cast<float>(points));
@@ -308,13 +317,13 @@ RequestPtr makeDefaultRequest(RequestType type) {
     return nullptr;
 }
 
-const char* requestTypeTitle(RequestType type) {
+const char* requestTypeKey(RequestType type) {
     switch (type) {
-        case RequestType::Cube: return "Куб";
-        case RequestType::Sphere: return "Сфера";
-        case RequestType::Cylinder: return "Цилиндр";
-        case RequestType::Torus: return "Тор";
-        case RequestType::Star2D: return "Плоская звезда";
+        case RequestType::Cube: return "shape.cube";
+        case RequestType::Sphere: return "shape.sphere";
+        case RequestType::Cylinder: return "shape.cylinder";
+        case RequestType::Torus: return "shape.torus";
+        case RequestType::Star2D: return "shape.star2d";
     }
     return "";
 }

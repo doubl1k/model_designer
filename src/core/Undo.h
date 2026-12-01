@@ -5,12 +5,14 @@
 #include <string>
 #include <vector>
 
+#include "Message.h"
+
 class Command {
 public:
     virtual ~Command() = default;
     virtual void redo() = 0;
     virtual void undo() = 0;
-    virtual std::string text() const = 0;
+    virtual Message text() const = 0;
     virtual bool mergeWith(const Command&) { return false; }
 };
 
@@ -24,8 +26,8 @@ public:
     bool canRedo() const { return index_ < commands_.size(); }
     void undo();
     void redo();
-    std::string undoText() const { return canUndo() ? commands_[index_ - 1]->text() : std::string(); }
-    std::string redoText() const { return canRedo() ? commands_[index_]->text() : std::string(); }
+    Message undoText() const { return canUndo() ? commands_[index_ - 1]->text() : Message(); }
+    Message redoText() const { return canRedo() ? commands_[index_]->text() : Message(); }
 
     void breakMerge() { mergeBroken_ = true; }
 

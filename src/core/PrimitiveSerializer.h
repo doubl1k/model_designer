@@ -1,16 +1,16 @@
 #pragma once
 
-#include <stdexcept>
 #include <string>
 #include <vector>
 
+#include "Message.h"
 #include "Requests.h"
 
 namespace PrimitiveSerializer {
 
-class SerializerError : public std::runtime_error {
+class SerializerError : public LocalizedError {
 public:
-    using std::runtime_error::runtime_error;
+    using LocalizedError::LocalizedError;
 };
 
 std::string toText(const Request& request);

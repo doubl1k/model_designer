@@ -41,30 +41,30 @@ Value Value::object() {
 }
 
 bool Value::asBool() const {
-    if (type_ != Type::Bool) throw JsonError("Ожидалось логическое значение");
+    if (type_ != Type::Bool) throw JsonError(Message("json.expectedBool"));
     return bool_;
 }
 double Value::asNumber() const {
-    if (type_ != Type::Number) throw JsonError("Ожидалось число");
+    if (type_ != Type::Number) throw JsonError(Message("json.expectedNumber"));
     return number_;
 }
 const std::string& Value::asString() const {
-    if (type_ != Type::String) throw JsonError("Ожидалась строка");
+    if (type_ != Type::String) throw JsonError(Message("json.expectedString"));
     return string_;
 }
 
 void Value::push(Value v) {
-    if (type_ != Type::Array) throw JsonError("Значение не является массивом");
+    if (type_ != Type::Array) throw JsonError(Message("json.notArray"));
     items_.push_back(std::move(v));
 }
 std::size_t Value::size() const { return items_.size(); }
 const Value& Value::at(std::size_t i) const {
-    if (i >= items_.size()) throw JsonError("Индекс за пределами массива");
+    if (i >= items_.size()) throw JsonError(Message("json.indexOutOfRange"));
     return items_[i];
 }
 
 void Value::set(const std::string& key, Value v) {
-    if (type_ != Type::Object) throw JsonError("Значение не является объектом");
+    if (type_ != Type::Object) throw JsonError(Message("json.notObject"));
     for (std::size_t i = 0; i < keys_.size(); ++i) {
         if (keys_[i] == key) {
             items_[i] = std::move(v);
@@ -91,13 +91,13 @@ public:
         if (s_.compare(0, 3, "\xEF\xBB\xBF") == 0) pos_ = 3;
         Value v = parseValue(0);
         skipWs();
-        if (pos_ != s_.size()) fail("лишние символы после значения");
+        if (pos_ != s_.size()) fail(Message("json.trailingChars"));
         return v;
     }
 
 private:
-    [[noreturn]] void fail(const std::string& what) const {
-        throw JsonError("JSON, позиция " + std::to_string(pos_) + ": " + what);
+    [[noreturn]] void fail(Message what) const {
+        throw JsonError(Message("json.parseError").arg(static_cast<long long>(pos_)).arg(std::move(what)));
     }
 
     void skipWs() {
@@ -116,7 +116,7 @@ private:
     }
 
     void expect(char c) {
-        if (!consume(c)) fail(std::string("ожидался символ '") + c + "'");
+        if (!consume(c)) fail(Message("json.expectedChar").arg(std::string(1, c)));
     }
 
     bool matchWord(const char* word) {
@@ -129,7 +129,7 @@ private:
     }
 
     Value parseValue(int depth) {
-        if (depth > 64) fail("слишком глубокая вложенность");
+        if (depth > 64) fail(Message("json.tooDeep"));
         skipWs();
         const char c = peek();
         if (c == '{') return parseObject(depth);
@@ -139,7 +139,7 @@ private:
         if (c == 'f' && matchWord("false")) return Value::boolean(false);
         if (c == 'n' && matchWord("null")) return Value();
         if (c == '-' || (c >= '0' && c <= '9')) return parseNumber();
-        fail("неожиданный символ");
+        fail(Message("json.unexpectedChar"));
     }
 
     Value parseObject(int depth) {
@@ -149,7 +149,7 @@ private:
         if (consume('}')) return obj;
         while (true) {
             skipWs();
-            if (peek() != '"') fail("ожидался ключ в кавычках");
+            if (peek() != '"') fail(Message("json.expectedKey"));
             std::string key = parseString();
             skipWs();
             expect(':');
@@ -186,7 +186,7 @@ private:
         const auto result = std::from_chars(s_.data() + start, s_.data() + pos_, value);
         if (result.ec != std::errc() || result.ptr != s_.data() + pos_) {
             pos_ = start;
-            fail("неверное число");
+            fail(Message("json.badNumber"));
         }
         return Value::number(value);
     }
@@ -210,7 +210,7 @@ private:
     }
 
     unsigned parseHex4() {
-        if (pos_ + 4 > s_.size()) fail("обрезанная escape-последовательность");
+        if (pos_ + 4 > s_.size()) fail(Message("json.truncatedEscape"));
         unsigned v = 0;
         for (int i = 0; i < 4; ++i) {
             const char c = s_[pos_++];
@@ -218,7 +218,7 @@ private:
             if (c >= '0' && c <= '9') v |= static_cast<unsigned>(c - '0');
             else if (c >= 'a' && c <= 'f') v |= static_cast<unsigned>(c - 'a' + 10);
             else if (c >= 'A' && c <= 'F') v |= static_cast<unsigned>(c - 'A' + 10);
-            else fail("неверная hex-цифра");
+            else fail(Message("json.badHexDigit"));
         }
         return v;
     }
@@ -227,15 +227,15 @@ private:
         expect('"');
         std::string out;
         while (true) {
-            if (pos_ >= s_.size()) fail("незакрытая строка");
+            if (pos_ >= s_.size()) fail(Message("json.unclosedString"));
             const char c = s_[pos_++];
             if (c == '"') return out;
-            if (static_cast<unsigned char>(c) < 0x20) fail("управляющий символ в строке");
+            if (static_cast<unsigned char>(c) < 0x20) fail(Message("json.controlChar"));
             if (c != '\\') {
                 out += c;
                 continue;
             }
-            if (pos_ >= s_.size()) fail("обрезанная escape-последовательность");
+            if (pos_ >= s_.size()) fail(Message("json.truncatedEscape"));
             const char e = s_[pos_++];
             switch (e) {
                 case '"': out += '"'; break;
@@ -249,16 +249,16 @@ private:
                 case 'u': {
                     unsigned cp = parseHex4();
                     if (cp >= 0xD800 && cp <= 0xDBFF) {
-                        if (s_.compare(pos_, 2, "\\u") != 0) fail("ожидалась вторая половина суррогатной пары");
+                        if (s_.compare(pos_, 2, "\\u") != 0) fail(Message("json.expectedLowSurrogate"));
                         pos_ += 2;
                         const unsigned low = parseHex4();
-                        if (low < 0xDC00 || low > 0xDFFF) fail("неверная суррогатная пара");
+                        if (low < 0xDC00 || low > 0xDFFF) fail(Message("json.badSurrogate"));
                         cp = 0x10000 + ((cp - 0xD800) << 10) + (low - 0xDC00);
                     }
                     appendUtf8(out, cp);
                     break;
                 }
-                default: fail("неизвестная escape-последовательность");
+                default: fail(Message("json.unknownEscape"));
             }
         }
     }

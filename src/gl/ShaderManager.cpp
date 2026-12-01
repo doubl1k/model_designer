@@ -2,6 +2,7 @@
 
 #include <stdexcept>
 
+#include <QCoreApplication>
 #include <QFile>
 #include <QOpenGLContext>
 #include <QSurfaceFormat>
@@ -20,7 +21,8 @@ QByteArray versionHeader() {
 QByteArray readShaderSource(const QString& path) {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly))
-        throw std::runtime_error((QString::fromUtf8("Не удалось открыть шейдер ") + path).toStdString());
+        throw std::runtime_error(
+            QCoreApplication::translate("ShaderManager", "Failed to open shader %1").arg(path).toStdString());
     return versionHeader() + file.readAll();
 }
 
@@ -28,13 +30,13 @@ QByteArray readShaderSource(const QString& path) {
 
 ShaderManager::ShaderManager(const QString& vertexShaderFile, const QString& fragmentShaderFile) {
     if (!program_.addShaderFromSourceCode(QOpenGLShader::Vertex, readShaderSource(vertexShaderFile))) {
-        throw std::runtime_error((QString::fromUtf8("Ошибка при компиляции шейдера ") + vertexShaderFile +
-                                  QStringLiteral(": ") + program_.log())
+        throw std::runtime_error(QCoreApplication::translate("ShaderManager", "Failed to compile shader %1: %2")
+                                     .arg(vertexShaderFile, program_.log())
                                      .toStdString());
     }
     if (!program_.addShaderFromSourceCode(QOpenGLShader::Fragment, readShaderSource(fragmentShaderFile))) {
-        throw std::runtime_error((QString::fromUtf8("Ошибка при компиляции шейдера ") + fragmentShaderFile +
-                                  QStringLiteral(": ") + program_.log())
+        throw std::runtime_error(QCoreApplication::translate("ShaderManager", "Failed to compile shader %1: %2")
+                                     .arg(fragmentShaderFile, program_.log())
                                      .toStdString());
     }
 
@@ -42,8 +44,9 @@ ShaderManager::ShaderManager(const QString& vertexShaderFile, const QString& fra
     program_.bindAttributeLocation("aNormal", 1);
 
     if (!program_.link()) {
-        throw std::runtime_error(
-            (QString::fromUtf8("Ошибка при линковке шейдерной программы: ") + program_.log()).toStdString());
+        throw std::runtime_error(QCoreApplication::translate("ShaderManager", "Failed to link shader program: %1")
+                                     .arg(program_.log())
+                                     .toStdString());
     }
 }
 

@@ -1,6 +1,7 @@
 #include "PropertyModel.h"
 
 #include "PropConvert.h"
+#include "Translations.h"
 
 PropertyModel::PropertyModel(EditorViewModel* vm, QObject* parent) : QAbstractListModel(parent), vm_(vm) {
     rebuild();
@@ -20,7 +21,7 @@ QVariant PropertyModel::data(const QModelIndex& index, int role) const {
     const PropertyDesc& d = rows_[static_cast<std::size_t>(index.row())];
     switch (role) {
         case KeyRole: return QString::fromStdString(d.key);
-        case LabelRole: return QString::fromStdString(d.label);
+        case LabelRole: return translations::text(propertyLabelKey(d.key));
         case KindRole: return propconvert::kindName(d.kind);
         case GroupRole: return QString::fromStdString(d.group);
         case MinRole: return static_cast<double>(d.min);
@@ -56,6 +57,11 @@ void PropertyModel::rebuild() {
 void PropertyModel::refreshValues() {
     if (rows_.empty()) return;
     emit dataChanged(index(0), index(static_cast<int>(rows_.size()) - 1), {ValueRole});
+}
+
+void PropertyModel::refreshLabels() {
+    if (rows_.empty()) return;
+    emit dataChanged(index(0), index(static_cast<int>(rows_.size()) - 1), {LabelRole});
 }
 
 bool PropertyModel::lookup(const QString& key, PropertyDesc& desc, PropValue& value) const {

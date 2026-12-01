@@ -162,7 +162,7 @@ void SceneViewport::handlePicked(int id, int serial) {
 }
 
 void SceneViewport::handleRenderError(const QString& message) {
-    if (controller_) emit controller_->errorOccurred(QString::fromUtf8("Ошибка OpenGL:\n") + message);
+    if (controller_) emit controller_->errorOccurred(tr("OpenGL error:\n") + message);
 }
 
 void SceneViewport::mousePressEvent(QMouseEvent* event) {

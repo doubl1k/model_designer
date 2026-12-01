@@ -1,5 +1,7 @@
 #include "ObjectModel.h"
 
+#include "Translations.h"
+
 int ObjectModel::rowCount(const QModelIndex& parent) const {
     return parent.isValid() ? 0 : static_cast<int>(scene_->size());
 }
@@ -10,13 +12,18 @@ QVariant ObjectModel::data(const QModelIndex& index, int role) const {
     switch (role) {
         case IdRole: return r.id();
         case NameRole: return QString::fromStdString(r.name);
-        case TypeRole: return QString::fromUtf8(requestTypeTitle(r.type()));
+        case TypeRole: return translations::text(requestTypeKey(r.type()));
         default: return {};
     }
 }
 
 QHash<int, QByteArray> ObjectModel::roleNames() const {
     return {{IdRole, "objectId"}, {NameRole, "name"}, {TypeRole, "typeTitle"}};
+}
+
+void ObjectModel::refreshTypeTitles() {
+    const int count = rowCount();
+    if (count > 0) emit dataChanged(index(0), index(count - 1), {TypeRole});
 }
 
 void ObjectModel::onSceneEvent(const SceneEvent& event) {

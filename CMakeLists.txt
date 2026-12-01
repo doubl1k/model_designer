@@ -15,6 +15,7 @@ endif()
 add_library(ve_core STATIC
     src/core/Vec.h
     src/core/VecMath.h
+    src/core/Message.h             src/core/Message.cpp
     src/core/Requests.h            src/core/Requests.cpp
     src/core/Geometry.h            src/core/Geometry.cpp
     src/core/PrimitiveSerializer.h src/core/PrimitiveSerializer.cpp
@@ -44,7 +45,7 @@ endif()
 # приложение (Qt 6.5+, QML)
 option(VE_BUILD_APP "Build the Qt application" ON)
 if(VE_BUILD_APP)
-    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 OpenGL)
+    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 OpenGL LinguistTools)
 
     qt_standard_project_setup(REQUIRES 6.5)
 
@@ -67,6 +68,8 @@ if(VE_BUILD_APP)
             src/ui/PropertyModel.h    src/ui/PropertyModel.cpp
             src/ui/ObjectModel.h      src/ui/ObjectModel.cpp
             src/ui/SceneViewport.h    src/ui/SceneViewport.cpp
+            src/ui/LanguageManager.h  src/ui/LanguageManager.cpp
+            src/ui/Translations.h     src/ui/Translations.cpp
         QML_FILES
             qml/Main.qml
             qml/NumberField.qml
@@ -84,6 +87,12 @@ if(VE_BUILD_APP)
             shaders/NormalVertexShader.vert
             shaders/NormalFragmentShader.frag
             shaders/FlatFragmentShader.frag
+    )
+
+    qt_add_translations(ve_course
+        TS_FILES
+            translations/ve_ru.ts
+        RESOURCE_PREFIX /i18n
     )
 
     target_include_directories(ve_course PRIVATE

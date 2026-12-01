@@ -48,8 +48,8 @@ public:
     void redo();
     bool canUndo() const { return history_.canUndo(); }
     bool canRedo() const { return history_.canRedo(); }
-    std::string undoText() const { return history_.undoText(); }
-    std::string redoText() const { return history_.redoText(); }
+    Message undoText() const { return history_.undoText(); }
+    Message redoText() const { return history_.redoText(); }
 
     bool beginDrag(const Ray& ray, const Vec3& viewDir);
     void dragTo(const Ray& ray, int axis);

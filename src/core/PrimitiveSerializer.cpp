@@ -147,7 +147,7 @@ std::string formatFloat(float value) {
 
 float parseFloat(const std::string& text) {
     float v = 0.0f;
-    if (!tryParseFloat(text, v)) throw SerializerError("Некорректное число: '" + text + "'");
+    if (!tryParseFloat(text, v)) throw SerializerError(Message("parse.badNumber").arg(text));
     return v;
 }
 
@@ -159,7 +159,7 @@ int parseInt(const std::string& text) {
     int v = 0;
     const auto [ptr, ec] = std::from_chars(begin, end, v);
     if (begin == end || ec != std::errc() || ptr != end)
-        throw SerializerError("Некорректное целое число: '" + text + "'");
+        throw SerializerError(Message("parse.badInteger").arg(text));
     return v;
 }
 
@@ -175,13 +175,13 @@ std::string vec4ToString(const Vec4& v) {
 
 Vec3 stringToVec3(const std::string& s) {
     const auto p = split(s, ';');
-    if (p.size() < 3) throw SerializerError("Ожидалось 3 числа через ';': '" + s + "'");
+    if (p.size() < 3) throw SerializerError(Message("parse.expectedVec3").arg(s));
     return Vec3{parseFloat(p[0]), parseFloat(p[1]), parseFloat(p[2])};
 }
 
 Vec4 stringToVec4(const std::string& s) {
     const auto p = split(s, ';');
-    if (p.size() < 4) throw SerializerError("Ожидалось 4 числа через ';': '" + s + "'");
+    if (p.size() < 4) throw SerializerError(Message("parse.expectedVec4").arg(s));
     return Vec4{parseFloat(p[0]), parseFloat(p[1]), parseFloat(p[2]), parseFloat(p[3])};
 }
 
@@ -278,7 +278,7 @@ RequestPtr fromText(const std::string& content) {
 
     auto required = [&](const char* key) -> const std::string& {
         const auto it = dict.find(key);
-        if (it == dict.end()) throw SerializerError(std::string("Отсутствует обязательное поле '") + key + "'");
+        if (it == dict.end()) throw SerializerError(Message("parse.missingField").arg(key));
         return it->second;
     };
     auto opt = [&](const char* key) -> std::string {
@@ -308,7 +308,7 @@ RequestPtr fromText(const std::string& content) {
         result = makeRequest(type, opt("OuterRadius"), opt("InnerRadius"), opt("Thickness"),
                              opt("Points"), coords, rot, rotSpeed, color);
     }
-    if (!result) throw SerializerError("Неизвестный тип примитива: " + type);
+    if (!result) throw SerializerError(Message("parse.unknownPrimitive").arg(type));
     return result;
 }
 
@@ -400,7 +400,7 @@ std::vector<RequestPtr> fromCsv(const std::string& content) {
             if (auto request = makeRequest(type, p1, p2, p3, p4, coords, rot, rotSpeed, color))
                 requests.push_back(std::move(request));
         } catch (const SerializerError& e) {
-            throw SerializerError("Строка " + std::to_string(i + 1) + ": " + e.what());
+            throw SerializerError(Message("parse.csvLine").arg(static_cast<long long>(i + 1)).arg(e.message()));
         }
     }
     return requests;

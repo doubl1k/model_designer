@@ -16,6 +16,7 @@ public:
     QHash<int, QByteArray> roleNames() const override;
 
     void onSceneEvent(const SceneEvent& event);
+    void refreshTypeTitles();
     Q_INVOKABLE int rowOfId(int id) const { return scene_->indexOf(id); }
 
 private:

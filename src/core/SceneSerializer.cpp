@@ -25,29 +25,25 @@ json::Value toJsonValue(const PropValue& v, PropKind kind) {
     return {};
 }
 
-PropValue fromJsonValue(const json::Value& jv, const PropertyDesc& desc, const std::string& where) {
+PropValue fromJsonValue(const json::Value& jv, const PropertyDesc& desc) {
     PropValue v;
-    try {
-        switch (desc.kind) {
-            case PropKind::Float:
-            case PropKind::Int: v.n[0] = static_cast<float>(jv.asNumber()); break;
-            case PropKind::Bool: v.n[0] = jv.asBool() ? 1.0f : 0.0f; break;
-            case PropKind::Text: v.s = jv.asString(); break;
-            case PropKind::Vec3:
-            case PropKind::Color: {
-                if (!jv.isArray()) throw json::JsonError("Ожидался массив чисел");
-                const std::size_t need = 3;  // для цвета альфа необязательна
-                if (jv.size() < need) throw json::JsonError("В массиве слишком мало чисел");
-                for (std::size_t i = 0; i < jv.size() && i < 4; ++i) v.n[i] = static_cast<float>(jv.at(i).asNumber());
-                if (desc.kind == PropKind::Color && jv.size() < 4) v.n[3] = 1.0f;
-                if (desc.kind == PropKind::Vec3) v.n[3] = 0.0f;
-                break;
-            }
+    switch (desc.kind) {
+        case PropKind::Float:
+        case PropKind::Int: v.n[0] = static_cast<float>(jv.asNumber()); break;
+        case PropKind::Bool: v.n[0] = jv.asBool() ? 1.0f : 0.0f; break;
+        case PropKind::Text: v.s = jv.asString(); break;
+        case PropKind::Vec3:
+        case PropKind::Color: {
+            if (!jv.isArray()) throw SerializerError(Message("scene.expectedNumberArray"));
+            const std::size_t need = 3;  // для цвета альфа необязательна
+            if (jv.size() < need) throw SerializerError(Message("scene.arrayTooShort"));
+            for (std::size_t i = 0; i < jv.size() && i < 4; ++i) v.n[i] = static_cast<float>(jv.at(i).asNumber());
+            if (desc.kind == PropKind::Color && jv.size() < 4) v.n[3] = 1.0f;
+            if (desc.kind == PropKind::Vec3) v.n[3] = 0.0f;
+            break;
         }
-    } catch (const json::JsonError& e) {
-        throw SerializerError(where + ": " + e.what());
     }
-    if (!sanitizeValue(v, desc)) throw SerializerError(where + ": недопустимое число");
+    if (!sanitizeValue(v, desc)) throw SerializerError(Message("scene.invalidNumber"));
     return v;
 }
 
@@ -67,21 +63,25 @@ json::Value writeRequest(const Request& request) {
 }
 
 RequestPtr readRequest(const json::Value& obj, std::size_t index) {
-    const std::string where = "Фигура #" + std::to_string(index + 1);
-    if (!obj.isObject()) throw SerializerError(where + ": ожидался объект");
+    const long long number = static_cast<long long>(index + 1);
+    if (!obj.isObject()) throw SerializerError(Message("scene.objectNotObject").arg(number));
 
     const json::Value* typeValue = obj.find("type");
-    if (!typeValue || !typeValue->isString()) throw SerializerError(where + ": нет поля type");
+    if (!typeValue || !typeValue->isString()) throw SerializerError(Message("scene.objectNoType").arg(number));
     RequestType type;
     if (!requestTypeFromName(typeValue->asString(), type))
-        throw SerializerError(where + ": неизвестный тип фигуры '" + typeValue->asString() + "'");
+        throw SerializerError(Message("scene.objectUnknownType").arg(number).arg(typeValue->asString()));
 
     RequestPtr request = makeDefaultRequest(type);
     const json::Value* shape = obj.find("shape");
     for (const auto& desc : request->properties()) {
         const json::Value* source = desc.group == "shape" ? (shape ? shape->find(desc.key) : nullptr) : obj.find(desc.key);
         if (!source) continue;  // отсутствующее поле = значение по умолчанию
-        request->setProperty(desc.key, fromJsonValue(*source, desc, where + ", поле '" + desc.key + "'"));
+        try {
+            request->setProperty(desc.key, fromJsonValue(*source, desc));
+        } catch (const LocalizedError& e) {
+            throw SerializerError(Message("scene.fieldError").arg(number).arg(desc.key).arg(e.message()));
+        }
     }
     return request;
 }
@@ -111,31 +111,35 @@ SceneData fromJson(const std::string& content) {
     try {
         root = json::parse(content);
     } catch (const json::JsonError& e) {
-        throw SerializerError(e.what());
+        throw SerializerError(e.message());
     }
-    if (!root.isObject()) throw SerializerError("Корневой элемент JSON должен быть объектом");
+    if (!root.isObject()) throw SerializerError(Message("scene.rootNotObject"));
 
     const json::Value* format = root.find("format");
     if (!format || !format->isString() || format->asString() != kFormatName)
-        throw SerializerError("Это не файл сцены (нет \"format\": \"ve-scene\")");
+        throw SerializerError(Message("scene.notSceneFile"));
 
     const json::Value* version = root.find("version");
-    if (!version || !version->isNumber()) throw SerializerError("Не указана версия файла");
+    if (!version || !version->isNumber()) throw SerializerError(Message("scene.noVersion"));
     if (static_cast<int>(version->asNumber()) > kCurrentVersion)
-        throw SerializerError("Файл создан более новой версией программы (формат v" +
-                              std::to_string(static_cast<int>(version->asNumber())) + ")");
+        throw SerializerError(Message("scene.newerVersion").arg(static_cast<long long>(version->asNumber())));
 
     SceneData data;
     if (const json::Value* settings = root.find("settings")) {
-        if (!settings->isObject()) throw SerializerError("Поле settings должно быть объектом");
+        if (!settings->isObject()) throw SerializerError(Message("scene.settingsNotObject"));
         for (const auto& desc : sceneSettingsProperties()) {
-            if (const json::Value* v = settings->find(desc.key))
-                applySettingValue(data.settings, desc.key, fromJsonValue(*v, desc, "settings." + desc.key));
+            const json::Value* v = settings->find(desc.key);
+            if (!v) continue;
+            try {
+                applySettingValue(data.settings, desc.key, fromJsonValue(*v, desc));
+            } catch (const LocalizedError& e) {
+                throw SerializerError(Message("scene.settingError").arg(desc.key).arg(e.message()));
+            }
         }
     }
 
     if (const json::Value* objects = root.find("objects")) {
-        if (!objects->isArray()) throw SerializerError("Поле objects должно быть массивом");
+        if (!objects->isArray()) throw SerializerError(Message("scene.objectsNotArray"));
         for (std::size_t i = 0; i < objects->size(); ++i) data.items.push_back(readRequest(objects->at(i), i));
     }
     return data;

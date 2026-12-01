@@ -10,10 +10,9 @@ bool SceneSettings::operator==(const SceneSettings& o) const {
 
 const std::vector<PropertyDesc>& sceneSettingsProperties() {
     static const std::vector<PropertyDesc> props = [] {
-        auto make = [](const char* key, const char* label, PropKind kind, float min, float max, float step) {
+        auto make = [](const char* key, PropKind kind, float min, float max, float step) {
             PropertyDesc d;
             d.key = key;
-            d.label = label;
             d.kind = kind;
             d.group = "scene";
             d.min = min;
@@ -22,12 +21,12 @@ const std::vector<PropertyDesc>& sceneSettingsProperties() {
             return d;
         };
         return std::vector<PropertyDesc>{
-            make("background", "Цвет фона", PropKind::Color, 0.0f, 1.0f, 0.05f),
-            make("lightPosition", "Положение источника света", PropKind::Vec3, -1.0e6f, 1.0e6f, 1.0f),
-            make("lightColor", "Цвет света", PropKind::Color, 0.0f, 1.0f, 0.05f),
-            make("ambientStrength", "Фоновое освещение", PropKind::Float, 0.0f, 1.0f, 0.05f),
-            make("specularStrength", "Блики", PropKind::Float, 0.0f, 1.0f, 0.05f),
-            make("showGrid", "Показывать сетку", PropKind::Bool, 0.0f, 1.0f, 1.0f),
+            make("background", PropKind::Color, 0.0f, 1.0f, 0.05f),
+            make("lightPosition", PropKind::Vec3, -1.0e6f, 1.0e6f, 1.0f),
+            make("lightColor", PropKind::Color, 0.0f, 1.0f, 0.05f),
+            make("ambientStrength", PropKind::Float, 0.0f, 1.0f, 0.05f),
+            make("specularStrength", PropKind::Float, 0.0f, 1.0f, 0.05f),
+            make("showGrid", PropKind::Bool, 0.0f, 1.0f, 1.0f),
         };
     }();
     return props;

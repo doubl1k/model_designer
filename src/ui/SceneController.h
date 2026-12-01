@@ -14,6 +14,7 @@
 
 #include "ObjectModel.h"
 #include "PropertyModel.h"
+#include "Translations.h"
 #include "core/EditorViewModel.h"
 
 class SceneController : public QObject {
@@ -38,7 +39,7 @@ class SceneController : public QObject {
 
     Q_PROPERTY(QAbstractItemModel* properties READ properties CONSTANT)
     Q_PROPERTY(QAbstractItemModel* objects READ objects CONSTANT)
-    Q_PROPERTY(QStringList shapeTitles READ shapeTitles CONSTANT)
+    Q_PROPERTY(QStringList shapeTitles READ shapeTitles NOTIFY shapeTitlesChanged)
 
 public:
     explicit SceneController(QObject* parent = nullptr);
@@ -52,8 +53,8 @@ public:
     QString selectionTitle() const;
     bool canUndo() const { return vm_.canUndo(); }
     bool canRedo() const { return vm_.canRedo(); }
-    QString undoText() const { return QString::fromStdString(vm_.undoText()); }
-    QString redoText() const { return QString::fromStdString(vm_.redoText()); }
+    QString undoText() const { return translations::format(vm_.undoText()); }
+    QString redoText() const { return translations::format(vm_.redoText()); }
     bool dirty() const { return vm_.dirty(); }
     bool hasFilePath() const { return !vm_.filePath().empty(); }
     QString windowTitle() const;
@@ -90,6 +91,7 @@ signals:
     void documentChanged();
     void playbackChanged();
     void objectCountChanged();
+    void shapeTitlesChanged();
 
     void viewChanged();
     void errorOccurred(const QString& message);
@@ -98,6 +100,7 @@ private:
     void onEditorChanged(unsigned flags);
     void onSceneEvent(const SceneEvent& event);
     void onAnimationTick();
+    void retranslate();
     bool readFile(const QUrl& url, QString& path, std::string& content);
 
     EditorViewModel vm_;

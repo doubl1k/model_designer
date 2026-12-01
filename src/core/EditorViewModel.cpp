@@ -4,16 +4,7 @@
 
 namespace {
 
-std::string propertyLabel(const Request& request, const std::string& key) {
-    const auto desc = request.findProperty(key);
-    return desc ? desc->label : key;
-}
-
-std::string settingLabel(const std::string& key) {
-    for (const auto& d : sceneSettingsProperties())
-        if (d.key == key) return d.label;
-    return key;
-}
+Message propertyLabel(const std::string& key) { return Message(propertyLabelKey(key)); }
 
 Vec3 axisDirection(int axis) {
     return axis == 1 ? Vec3{1, 0, 0} : axis == 2 ? Vec3{0, 1, 0} : Vec3{0, 0, 1};
@@ -24,7 +15,7 @@ Vec3 axisDirection(int axis) {
 
 class EditorViewModel::AddCommand : public Command {
 public:
-    AddCommand(EditorViewModel* vm, std::vector<RequestPtr> items, std::string text)
+    AddCommand(EditorViewModel* vm, std::vector<RequestPtr> items, Message text)
         : vm_(vm), items_(std::move(items)), text_(std::move(text)) {}
 
     void redo() override {
@@ -35,12 +26,12 @@ public:
         for (auto it = items_.rbegin(); it != items_.rend(); ++it) vm_->scene_.remove((*it)->id());
         vm_->select(0);
     }
-    std::string text() const override { return text_; }
+    Message text() const override { return text_; }
 
 private:
     EditorViewModel* vm_;
     std::vector<RequestPtr> items_;
-    std::string text_;
+    Message text_;
 };
 
 class EditorViewModel::RemoveCommand : public Command {
@@ -56,7 +47,7 @@ public:
         vm_->scene_.insert(index_, item_);
         vm_->select(item_->id());
     }
-    std::string text() const override { return "Удалить: " + item_->name; }
+    Message text() const override { return Message("history.remove").arg(item_->name); }
 
 private:
     EditorViewModel* vm_;
@@ -67,13 +58,13 @@ private:
 class EditorViewModel::SetPropertyCommand : public Command {
 public:
     SetPropertyCommand(EditorViewModel* vm, int id, std::string key, PropValue oldValue, PropValue newValue,
-                       std::string label)
+                       Message label)
         : vm_(vm), id_(id), key_(std::move(key)), old_(std::move(oldValue)), new_(std::move(newValue)),
           label_(std::move(label)) {}
 
     void redo() override { apply(new_); }
     void undo() override { apply(old_); }
-    std::string text() const override { return "Изменить: " + label_; }
+    Message text() const override { return Message("history.setProperty").arg(label_); }
 
     bool mergeWith(const Command& other) override {
         const auto* o = dynamic_cast<const SetPropertyCommand*>(&other);
@@ -92,7 +83,7 @@ private:
     int id_;
     std::string key_;
     PropValue old_, new_;
-    std::string label_;
+    Message label_;
 };
 
 class EditorViewModel::SetSettingCommand : public Command {
@@ -102,7 +93,7 @@ public:
 
     void redo() override { apply(new_); }
     void undo() override { apply(old_); }
-    std::string text() const override { return "Изменить сцену: " + settingLabel(key_); }
+    Message text() const override { return Message("history.setSetting").arg(propertyLabel(key_)); }
 
     bool mergeWith(const Command& other) override {
         const auto* o = dynamic_cast<const SetSettingCommand*>(&other);
@@ -152,7 +143,8 @@ int EditorViewModel::createShape(RequestType type, const Vec3& position) {
     if (!request) return 0;
     request->coordinates = position;
     const int id = request->id();
-    history_.push(std::make_unique<AddCommand>(this, std::vector<RequestPtr>{request}, "Добавить: " + request->name));
+    history_.push(std::make_unique<AddCommand>(this, std::vector<RequestPtr>{request},
+                                               Message("history.add").arg(request->name)));
     return id;
 }
 
@@ -177,7 +169,7 @@ bool EditorViewModel::setObjectProperty(int id, const std::string& key, const Pr
     if (!desc || !sanitizeValue(after, *desc)) return false;
     if (after == before) return true;
 
-    history_.push(std::make_unique<SetPropertyCommand>(this, id, key, before, after, propertyLabel(*request, key)),
+    history_.push(std::make_unique<SetPropertyCommand>(this, id, key, before, after, propertyLabel(key)),
                   merge);
     return true;
 }
@@ -267,7 +259,7 @@ void EditorViewModel::endDrag() {
     if (finalPos == drag_.startPos) return;
 
     history_.push(std::make_unique<SetPropertyCommand>(this, drag_.id, "position", PropValue::vec3(drag_.startPos),
-                                                       PropValue::vec3(finalPos), "Позиция"));
+                                                       PropValue::vec3(finalPos), propertyLabel("position")));
 }
 
 void EditorViewModel::cancelDrag() {
@@ -316,7 +308,8 @@ int EditorViewModel::importContent(const std::string& content) {
     SceneSerializer::SceneData data = SceneSerializer::fromAny(content);
     if (data.items.empty()) return 0;
     const int count = static_cast<int>(data.items.size());
-    history_.push(std::make_unique<AddCommand>(this, std::move(data.items), "Импорт фигур: " + std::to_string(count)));
+    history_.push(std::make_unique<AddCommand>(this, std::move(data.items),
+                                               Message("history.import").arg(count)));
     return count;
 }
 

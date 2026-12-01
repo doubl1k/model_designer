@@ -28,6 +28,7 @@ public:
 
     void rebuild();
     void refreshValues();
+    void refreshLabels();
 
     bool lookup(const QString& key, PropertyDesc& desc, PropValue& value) const;
 

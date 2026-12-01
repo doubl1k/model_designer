@@ -6,7 +6,17 @@
 #include <QFileInfo>
 #include <QSaveFile>
 
+#include "LanguageManager.h"
 #include "PropConvert.h"
+
+namespace {
+
+QString describe(const std::exception& e) {
+    if (const auto* localized = dynamic_cast<const LocalizedError*>(&e)) return translations::format(localized->message());
+    return QString::fromUtf8(e.what());
+}
+
+}  // namespace
 
 SceneController::SceneController(QObject* parent)
     : QObject(parent), propertyModel_(&vm_), objectModel_(&vm_.scene()) {
@@ -16,28 +26,38 @@ SceneController::SceneController(QObject* parent)
     animationTimer_.setInterval(16);
     animationTimer_.setTimerType(Qt::PreciseTimer);
     connect(&animationTimer_, &QTimer::timeout, this, &SceneController::onAnimationTick);
+    connect(LanguageManager::instance(), &LanguageManager::languageChanged, this, &SceneController::retranslate);
 }
 
 SceneController::~SceneController() { vm_.scene().removeListener(sceneToken_); }
 
 QString SceneController::selectionTitle() const {
     if (const RequestPtr r = vm_.selected())
-        return QString::fromStdString(r->name) + QStringLiteral(" (") + QString::fromUtf8(requestTypeTitle(r->type())) +
+        return QString::fromStdString(r->name) + QStringLiteral(" (") + translations::text(requestTypeKey(r->type())) +
                QLatin1Char(')');
-    return QString::fromUtf8("Свойства сцены");
+    return tr("Scene properties");
 }
 
 QString SceneController::windowTitle() const {
-    QString name = vm_.filePath().empty() ? QString::fromUtf8("Без имени")
+    QString name = vm_.filePath().empty() ? tr("Untitled")
                                           : QFileInfo(QString::fromStdString(vm_.filePath())).fileName();
     if (vm_.dirty()) name += QLatin1Char('*');
-    return name + QString::fromUtf8(" — 3D Constructor");
+    return tr("%1 — 3D Constructor").arg(name);
 }
 
 QStringList SceneController::shapeTitles() const {
     QStringList titles;
-    for (RequestType t : allRequestTypes()) titles << QString::fromUtf8(requestTypeTitle(t));
+    for (RequestType t : allRequestTypes()) titles << translations::text(requestTypeKey(t));
     return titles;
+}
+
+void SceneController::retranslate() {
+    propertyModel_.refreshLabels();
+    objectModel_.refreshTypeTitles();
+    emit shapeTitlesChanged();
+    emit selectionTitleChanged();
+    emit historyChanged();
+    emit documentChanged();
 }
 
 
@@ -98,7 +118,7 @@ bool SceneController::readFile(const QUrl& url, QString& path, std::string& cont
     path = url.isLocalFile() ? url.toLocalFile() : url.toString();
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {
-        emit errorOccurred(QString::fromUtf8("Не удалось открыть файл:\n%1\n%2").arg(path, file.errorString()));
+        emit errorOccurred(tr("Failed to open file:\n%1\n%2").arg(path, file.errorString()));
         return false;
     }
     const QByteArray bytes = file.readAll();
@@ -115,7 +135,7 @@ bool SceneController::openFile(const QUrl& url) {
     try {
         vm_.load(content, path.toStdString());
     } catch (const std::exception& e) {
-        emit errorOccurred(QString::fromUtf8("Не удалось прочитать сцену:\n%1\n\n%2").arg(path, QString::fromUtf8(e.what())));
+        emit errorOccurred(tr("Failed to read scene:\n%1\n\n%2").arg(path, describe(e)));
         return false;
     }
     return true;
@@ -128,7 +148,7 @@ bool SceneController::importFile(const QUrl& url) {
     try {
         vm_.importContent(content);
     } catch (const std::exception& e) {
-        emit errorOccurred(QString::fromUtf8("Не удалось импортировать фигуры:\n%1\n\n%2").arg(path, QString::fromUtf8(e.what())));
+        emit errorOccurred(tr("Failed to import shapes:\n%1\n\n%2").arg(path, describe(e)));
         return false;
     }
     return true;
@@ -148,7 +168,7 @@ bool SceneController::saveFileAs(const QUrl& url) {
     if (!file.open(QIODevice::WriteOnly) ||
         file.write(text.data(), static_cast<qint64>(text.size())) != static_cast<qint64>(text.size()) ||
         !file.commit()) {
-        emit errorOccurred(QString::fromUtf8("Не удалось сохранить файл:\n%1\n%2").arg(path, file.errorString()));
+        emit errorOccurred(tr("Failed to save file:\n%1\n%2").arg(path, file.errorString()));
         return false;
     }
     vm_.markSaved(path.toStdString());

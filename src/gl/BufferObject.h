@@ -21,7 +21,7 @@ public:
 
     template <typename T>
     void setData(const std::vector<T>& data, BufferHint hint = BufferHint::StaticDraw) {
-        if (data.empty()) throw std::invalid_argument("Массив должен содержать хотя бы один элемент");
+        if (data.empty()) throw std::invalid_argument("The array must contain at least one element");
 
         activate();
         glBufferData(static_cast<GLenum>(type_), static_cast<GLsizeiptr>(data.size() * sizeof(T)),
