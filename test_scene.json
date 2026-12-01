@@ -1,0 +1,97 @@
+{
+  "format": "ve-scene",
+  "version": 1,
+  "settings": {
+    "background": [0.795697, 0.5715724, 0.7901732, 1],
+    "lightPosition": [0, -20, 10],
+    "lightColor": [1, 1, 1, 1],
+    "ambientStrength": 0.3,
+    "specularStrength": 0.5,
+    "showGrid": true
+  },
+  "objects": [
+    {
+      "type": "CylinderRequest",
+      "name": "Цилиндр #1",
+      "position": [0.011449814, -4.7683716e-07, 2],
+      "rotation": [90, 0, 0],
+      "rotationSpeed": [0, 0, 0],
+      "scale": [1, 1, 1],
+      "color": [0, 0.07002365, 0.5876249, 1],
+      "shape": {
+        "radius": 0.6,
+        "height": 0.3,
+        "segments": 32
+      }
+    },
+    {
+      "type": "CylinderRequest",
+      "name": "Цилиндр #2",
+      "position": [-4.7683716e-05, 2.3841858e-07, -2],
+      "rotation": [90, 0, 0],
+      "rotationSpeed": [0, 0, 0],
+      "scale": [1, 1, 1],
+      "color": [0.8, 0.8, 0.8, 1],
+      "shape": {
+        "radius": 0.6,
+        "height": 0.3,
+        "segments": 32
+      }
+    },
+    {
+      "type": "CylinderRequest",
+      "name": "Цилиндр #3",
+      "position": [2, 0, 2],
+      "rotation": [90, 0, 0],
+      "rotationSpeed": [0, 0, 0],
+      "scale": [1, 1, 1],
+      "color": [0.8, 0.8, 0.8, 1],
+      "shape": {
+        "radius": 0.6,
+        "height": 0.3,
+        "segments": 32
+      }
+    },
+    {
+      "type": "CylinderRequest",
+      "name": "Цилиндр #4",
+      "position": [2, 0, -2],
+      "rotation": [90, 0, 0],
+      "rotationSpeed": [0, 0, 0],
+      "scale": [1, 1, 1],
+      "color": [0.8, 0.8, 0.8, 1],
+      "shape": {
+        "radius": 0.6,
+        "height": 0.3,
+        "segments": 32
+      }
+    },
+    {
+      "type": "CubeRequest",
+      "name": "Куб #1",
+      "position": [1, -2, -0.012],
+      "rotation": [0, 0, 0],
+      "rotationSpeed": [0, 0, 0],
+      "scale": [1, 1, 1],
+      "color": [0.57599753, 0, 0, 1],
+      "shape": {
+        "side": 4
+      }
+    },
+    {
+      "type": "TorusRequest",
+      "name": "Тор #1",
+      "position": [1.1, -4.731, 0],
+      "rotation": [0, 0, 0],
+      "rotationSpeed": [0, 0, 0],
+      "scale": [1, 1, 1],
+      "color": [0.8588388, 0.7062486, 0.7062486, 1],
+      "shape": {
+        "majorRadius": 3,
+        "minorRadius": 0.8,
+        "segments": 32,
+        "sides": 32
+      }
+    }
+  ]
+}
