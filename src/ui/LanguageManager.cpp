@@ -83,8 +83,6 @@ void LanguageManager::loadInitialLanguage() {
 }
 
 void LanguageManager::setLanguage(const QString& code) {
-    qDebug() << "this" << this << "instance()" << instance() << "engine_" << engine_;
-    qDebug() << "setLanguage" << code << "current:" << language_ << "available:" << availableCodes();
     const QString target = availableCodes().contains(code) ? code : QString(kSourceLanguage);
     if (target == language_) return;
     apply(target);
