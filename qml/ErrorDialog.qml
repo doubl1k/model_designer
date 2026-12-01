@@ -6,7 +6,7 @@ Dialog {
 
     property alias message: label.text
 
-    title: qsTr("Ошибка")
+    title: qsTr("Error")
     modal: true
     standardButtons: Dialog.Ok
     anchors.centerIn: Overlay.overlay
@@ -14,7 +14,7 @@ Dialog {
 
     function show(text, heading) {
         label.text = text
-        title = heading !== undefined ? heading : qsTr("Ошибка")
+        title = heading !== undefined ? heading : qsTr("Error")
         open()
     }
 

@@ -24,7 +24,7 @@ Pane {
 
         Label {
             visible: !panel.controller.hasSelection
-            text: qsTr("Кликните по фигуре, чтобы изменить её свойства. Клик в пустое место возвращает сюда.")
+            text: qsTr("Click a shape to edit its properties. Click on empty space to return here.")
             wrapMode: Text.Wrap
             opacity: 0.7
             font.pixelSize: 12
@@ -46,7 +46,7 @@ Pane {
             section.criteria: ViewSection.FullString
             section.delegate: Label {
                 required property string section
-                text: section === "common" ? qsTr("Общие") : section === "shape" ? qsTr("Параметры формы") : qsTr("Сцена")
+                text: section === "common" ? qsTr("Common") : section === "shape" ? qsTr("Shape parameters") : qsTr("Scene")
                 font.bold: true
                 topPadding: 6
                 bottomPadding: 2
@@ -66,7 +66,7 @@ Pane {
 
         Button {
             visible: panel.controller.hasSelection
-            text: qsTr("Удалить фигуру")
+            text: qsTr("Delete shape")
             Layout.fillWidth: true
             onClicked: panel.controller.deleteSelected()
         }
@@ -75,7 +75,7 @@ Pane {
     ColorDialog {
         id: colorDialog
         property string targetKey
-        title: qsTr("Цвет")
+        title: qsTr("Color")
         onAccepted: {
             panel.controller.setValue(targetKey, [selectedColor.r, selectedColor.g, selectedColor.b], false)
             panel.controller.endEdit()

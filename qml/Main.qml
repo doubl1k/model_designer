@@ -1,3 +1,4 @@
+import QtQml
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Dialogs
@@ -54,12 +55,12 @@ ApplicationWindow {
 
     Dialog {
         id: unsavedDialog
-        title: qsTr("Несохранённые изменения")
+        title: qsTr("Unsaved changes")
         modal: true
         anchors.centerIn: Overlay.overlay
         standardButtons: Dialog.Save | Dialog.Discard | Dialog.Cancel
         contentItem: Label {
-            text: qsTr("В сцене есть несохранённые изменения. Сохранить их?")
+            text: qsTr("The scene has unsaved changes. Save them?")
             wrapMode: Text.Wrap
         }
         onAccepted: win.saveCurrent(true)
@@ -82,26 +83,26 @@ ApplicationWindow {
 
     FileDialog {
         id: openDialog
-        title: qsTr("Открыть сцену")
+        title: qsTr("Open scene")
         fileMode: FileDialog.OpenFile
-        nameFilters: [qsTr("Сцены и старые файлы (*.json *.csv *.txt)"), qsTr("Все файлы (*)")]
+        nameFilters: [qsTr("Scenes and legacy files (*.json *.csv *.txt)"), qsTr("All files (*)")]
         onAccepted: editor.openFile(selectedFile)
     }
 
     FileDialog {
         id: importDialog
-        title: qsTr("Импорт фигур из старого формата")
+        title: qsTr("Import shapes from a legacy format")
         fileMode: FileDialog.OpenFile
-        nameFilters: [qsTr("CSV / TXT (*.csv *.txt)"), qsTr("Все файлы (*)")]
+        nameFilters: [qsTr("CSV / TXT (*.csv *.txt)"), qsTr("All files (*)")]
         onAccepted: editor.importFile(selectedFile)
     }
 
     FileDialog {
         id: saveDialog
-        title: qsTr("Сохранить сцену")
+        title: qsTr("Save scene")
         fileMode: FileDialog.SaveFile
         defaultSuffix: "json"
-        nameFilters: [qsTr("Сцены (*.json)")]
+        nameFilters: [qsTr("Scenes (*.json)")]
         onAccepted: {
             if (editor.saveFileAs(selectedFile) && win.saveThenRun)
                 win.runPending()
@@ -111,38 +112,38 @@ ApplicationWindow {
 
     Action {
         id: actNew
-        text: qsTr("Новая сцена")
+        text: qsTr("New scene")
         shortcut: StandardKey.New
         onTriggered: win.confirmThen(function() { editor.newScene() })
     }
     Action {
         id: actOpen
-        text: qsTr("Открыть…")
+        text: qsTr("Open…")
         shortcut: StandardKey.Open
         onTriggered: win.confirmThen(function() { openDialog.open() })
     }
     Action {
         id: actSave
-        text: qsTr("Сохранить")
+        text: qsTr("Save")
         shortcut: StandardKey.Save
         onTriggered: win.saveCurrent(false)
     }
     Action {
         id: actSaveAs
-        text: qsTr("Сохранить как…")
+        text: qsTr("Save as…")
         shortcut: StandardKey.SaveAs
         onTriggered: { win.saveThenRun = false; saveDialog.open() }
     }
     Action {
         id: actUndo
-        text: editor.canUndo ? qsTr("Отменить: %1").arg(editor.undoText) : qsTr("Отменить")
+        text: editor.canUndo ? qsTr("Undo: %1").arg(editor.undoText) : qsTr("Undo")
         shortcut: StandardKey.Undo
         enabled: editor.canUndo
         onTriggered: editor.undo()
     }
     Action {
         id: actRedo
-        text: editor.canRedo ? qsTr("Повторить: %1").arg(editor.redoText) : qsTr("Повторить")
+        text: editor.canRedo ? qsTr("Redo: %1").arg(editor.redoText) : qsTr("Redo")
         shortcut: StandardKey.Redo
         enabled: editor.canRedo
         onTriggered: editor.redo()
@@ -150,34 +151,34 @@ ApplicationWindow {
 
     menuBar: MenuBar {
         Menu {
-            title: qsTr("Файл")
+            title: qsTr("File")
             MenuItem { action: actNew }
             MenuItem { action: actOpen }
-            MenuItem { text: qsTr("Импорт из CSV/TXT…"); onTriggered: importDialog.open() }
+            MenuItem { text: qsTr("Import from CSV/TXT…"); onTriggered: importDialog.open() }
             MenuSeparator {}
             MenuItem { action: actSave }
             MenuItem { action: actSaveAs }
             MenuSeparator {}
             MenuItem {
-                text: qsTr("Нагрузочная сцена (1900 фигур)")
+                text: qsTr("Stress-test scene (1900 shapes)")
                 onTriggered: win.confirmThen(function() { editor.loadPerformanceScene() })
             }
             MenuSeparator {}
-            MenuItem { text: qsTr("Выход"); onTriggered: win.close() }
+            MenuItem { text: qsTr("Exit"); onTriggered: win.close() }
         }
         Menu {
-            title: qsTr("Правка")
+            title: qsTr("Edit")
             MenuItem { action: actUndo }
             MenuItem { action: actRedo }
             MenuSeparator {}
             MenuItem {
-                text: qsTr("Удалить выбранную фигуру (Del)")
+                text: qsTr("Delete selected shape (Del)")
                 enabled: editor.hasSelection
                 onTriggered: editor.deleteSelected()
             }
         }
         Menu {
-            title: qsTr("Добавить")
+            title: qsTr("Add")
             MenuItem { text: editor.shapeTitles[0]; onTriggered: editor.addShape(0) }
             MenuItem { text: editor.shapeTitles[1]; onTriggered: editor.addShape(1) }
             MenuItem { text: editor.shapeTitles[2]; onTriggered: editor.addShape(2) }
@@ -185,38 +186,56 @@ ApplicationWindow {
             MenuItem { text: editor.shapeTitles[4]; onTriggered: editor.addShape(4) }
         }
         Menu {
-            title: qsTr("Вид")
-            MenuItem { text: qsTr("Сбросить камеру"); onTriggered: viewport.resetCamera() }
+            title: qsTr("View")
+            MenuItem { text: qsTr("Reset camera"); onTriggered: viewport.resetCamera() }
             MenuItem {
-                text: qsTr("К выбранной фигуре (F)")
+                text: qsTr("Focus on selected shape (F)")
                 enabled: editor.hasSelection
                 onTriggered: viewport.focusSelected()
             }
             MenuSeparator {}
             MenuItem {
-                text: qsTr("Анимация вращения")
+                text: qsTr("Rotation animation")
                 checkable: true
                 checked: editor.playing
                 onTriggered: editor.setPlaying(checked)
             }
-            MenuItem { text: qsTr("Сбросить анимацию"); onTriggered: editor.resetAnimation() }
+            MenuItem { text: qsTr("Reset animation"); onTriggered: editor.resetAnimation() }
         }
         Menu {
-            title: qsTr("Справка")
+            id: languageMenu
+            title: qsTr("Language")
+
+            Instantiator {
+                model: LanguageManager.languages
+                delegate: MenuItem {
+                    required property var modelData
+                    text: modelData.name
+                    checkable: true
+                    autoExclusive: true
+                    checked: LanguageManager.language === modelData.code
+                    onTriggered: LanguageManager.language = modelData.code
+                }
+                onObjectAdded: (index, object) => languageMenu.insertItem(index, object)
+                onObjectRemoved: (index, object) => languageMenu.removeItem(object)
+            }
+        }
+        Menu {
+            title: qsTr("Help")
             MenuItem {
-                text: qsTr("Управление")
+                text: qsTr("Controls")
                 onTriggered: errorDialog.show(
-                    qsTr("Правая кнопка мыши — вращать камеру\n"
-                       + "Средняя кнопка — сдвигать камеру\n"
-                       + "Колесо — приблизить/отдалить\n"
-                       + "Левая кнопка — выбрать фигуру; удерживая — перетащить\n"
-                       + "X / Y / Z при перетаскивании — двигать только вдоль оси\n"
-                       + "Esc при перетаскивании — отменить\n"
-                       + "Del — удалить выбранную фигуру\n"
-                       + "F — навести камеру на выбранную фигуру\n"
-                       + "Ctrl+Z — отмена, Ctrl+Shift+Z (в Windows Ctrl+Y) — повтор\n"
-                       + "Клик в пустое место — свойства сцены (фон, свет)"),
-                    qsTr("Управление"))
+                    [qsTr("Right mouse button — rotate the camera"),
+                     qsTr("Middle mouse button — pan the camera"),
+                     qsTr("Wheel — zoom in/out"),
+                     qsTr("Left mouse button — select a shape; hold to drag it"),
+                     qsTr("X / Y / Z while dragging — move along that axis only"),
+                     qsTr("Esc while dragging — cancel"),
+                     qsTr("Del — delete the selected shape"),
+                     qsTr("F — focus the camera on the selected shape"),
+                     qsTr("Ctrl+Z — undo, Ctrl+Shift+Z (Ctrl+Y on Windows) — redo"),
+                     qsTr("Click on empty space — scene properties (background, light)")].join("\n"),
+                    qsTr("Controls"))
             }
         }
     }
@@ -226,8 +245,8 @@ ApplicationWindow {
             anchors.fill: parent
             spacing: 2
 
-            ToolButton { action: actUndo; text: qsTr("Отменить") }
-            ToolButton { action: actRedo; text: qsTr("Повторить") }
+            ToolButton { action: actUndo; text: qsTr("Undo") }
+            ToolButton { action: actRedo; text: qsTr("Redo") }
             ToolSeparator {}
 
             Repeater {
@@ -235,18 +254,18 @@ ApplicationWindow {
                 delegate: ToolButton {
                     required property int index
                     required property string modelData
-                    text: "+ " + modelData
+                    text: qsTr("+ %1").arg(modelData)
                     onClicked: editor.addShape(index)
                 }
             }
 
             ToolSeparator {}
             ToolButton {
-                text: editor.playing ? qsTr("Остановить вращение") : qsTr("Запустить вращение")
+                text: editor.playing ? qsTr("Stop rotation") : qsTr("Start rotation")
                 onClicked: editor.setPlaying(!editor.playing)
             }
             ToolButton {
-                text: qsTr("Сбросить анимацию")
+                text: qsTr("Reset animation")
                 onClicked: editor.resetAnimation()
             }
             Item { Layout.fillWidth: true }
@@ -274,7 +293,7 @@ ApplicationWindow {
                 anchors.centerIn: parent
                 visible: editor.objectCount === 0
                 horizontalAlignment: Text.AlignHCenter
-                text: qsTr("Сцена пуста\nДобавьте фигуру кнопками сверху или откройте файл (Ctrl+O)")
+                text: qsTr("The scene is empty\nAdd a shape with the buttons above or open a file (Ctrl+O)")
                 color: "white"
                 style: Text.Outline
                 styleColor: "#80000000"
@@ -295,7 +314,7 @@ ApplicationWindow {
             leftPadding: 10
             font.pixelSize: 12
             opacity: 0.8
-            text: qsTr("ПКМ — вращать · СКМ — сдвиг · колесо — зум · ЛКМ — выбрать/тянуть (X/Y/Z — по оси) · Del — удалить")
+            text: qsTr("RMB — rotate · MMB — pan · wheel — zoom · LMB — select/drag (X/Y/Z — along axis) · Del — delete")
         }
     }
 }

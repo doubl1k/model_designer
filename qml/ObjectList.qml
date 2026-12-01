@@ -14,7 +14,7 @@ Pane {
         spacing: 0
 
         Label {
-            text: qsTr("Объекты (%1)").arg(root.controller.objectCount)
+            text: qsTr("Objects (%1)").arg(root.controller.objectCount)
             font.bold: true
             padding: 10
             Layout.fillWidth: true
