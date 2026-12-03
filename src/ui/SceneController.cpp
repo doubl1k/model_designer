@@ -6,6 +6,7 @@
 #include <QFileInfo>
 #include <QSaveFile>
 
+#include "ConfigManager.h"
 #include "LanguageManager.h"
 #include "PropConvert.h"
 
@@ -23,7 +24,8 @@ SceneController::SceneController(QObject* parent)
     vm_.setListener([this](unsigned flags) { onEditorChanged(flags); });
     sceneToken_ = vm_.scene().addListener([this](const SceneEvent& e) { onSceneEvent(e); });
 
-    animationTimer_.setInterval(16);
+    applyAnimationConfig();
+    connect(ConfigManager::instance(), &ConfigManager::configChanged, this, &SceneController::applyAnimationConfig);
     animationTimer_.setTimerType(Qt::PreciseTimer);
     connect(&animationTimer_, &QTimer::timeout, this, &SceneController::onAnimationTick);
     connect(LanguageManager::instance(), &LanguageManager::languageChanged, this, &SceneController::retranslate);
@@ -49,6 +51,11 @@ QStringList SceneController::shapeTitles() const {
     QStringList titles;
     for (RequestType t : allRequestTypes()) titles << translations::text(requestTypeKey(t));
     return titles;
+}
+
+void SceneController::applyAnimationConfig() {
+    const int fps = ConfigManager::instance()->snapshot()->animation.fps;
+    animationTimer_.setInterval(1000 / (fps > 0 ? fps : 60));
 }
 
 void SceneController::retranslate() {
@@ -138,6 +145,7 @@ bool SceneController::openFile(const QUrl& url) {
         emit errorOccurred(tr("Failed to read scene:\n%1\n\n%2").arg(path, describe(e)));
         return false;
     }
+    ConfigManager::instance()->rememberFile(path);
     return true;
 }
 
@@ -172,6 +180,7 @@ bool SceneController::saveFileAs(const QUrl& url) {
         return false;
     }
     vm_.markSaved(path.toStdString());
+    ConfigManager::instance()->rememberFile(path);
     return true;
 }
 

@@ -26,6 +26,27 @@ ApplicationWindow {
 
     ErrorDialog { id: errorDialog }
 
+    SettingsDialog { id: settingsDialog }
+
+    Connections {
+        target: ConfigManager
+        function onErrorOccurred(message) { errorDialog.show(message) }
+        function onNoticeOccurred(message) { errorDialog.show(message, qsTr("Settings")) }
+    }
+
+    Component.onCompleted: {
+        var startup = ConfigManager.takeStartupMessages()
+        if (startup !== "")
+            errorDialog.show(startup, qsTr("Settings"))
+    }
+
+    function openDialogAt(dialog) {
+        var url = ConfigManager.lastOpenDirUrl
+        if (url.toString() !== "")
+            dialog.currentFolder = url
+        dialog.open()
+    }
+
     function confirmThen(action) {
         if (!editor.dirty) {
             action()
@@ -49,7 +70,7 @@ ApplicationWindow {
                 runPending()
         } else {
             saveThenRun = thenRun
-            saveDialog.open()
+            win.openDialogAt(saveDialog)
         }
     }
 
@@ -120,7 +141,7 @@ ApplicationWindow {
         id: actOpen
         text: qsTr("Open…")
         shortcut: StandardKey.Open
-        onTriggered: win.confirmThen(function() { openDialog.open() })
+        onTriggered: win.confirmThen(function() { win.openDialogAt(openDialog) })
     }
     Action {
         id: actSave
@@ -132,7 +153,7 @@ ApplicationWindow {
         id: actSaveAs
         text: qsTr("Save as…")
         shortcut: StandardKey.SaveAs
-        onTriggered: { win.saveThenRun = false; saveDialog.open() }
+        onTriggered: { win.saveThenRun = false; win.openDialogAt(saveDialog) }
     }
     Action {
         id: actUndo
@@ -154,10 +175,26 @@ ApplicationWindow {
             title: qsTr("File")
             MenuItem { action: actNew }
             MenuItem { action: actOpen }
-            MenuItem { text: qsTr("Import from CSV/TXT…"); onTriggered: importDialog.open() }
+            MenuItem { text: qsTr("Import from CSV/TXT…"); onTriggered: win.openDialogAt(importDialog) }
             MenuSeparator {}
             MenuItem { action: actSave }
             MenuItem { action: actSaveAs }
+            Menu {
+                id: recentMenu
+                title: qsTr("Recent files")
+                enabled: ConfigManager.recentFiles.length > 0
+
+                Instantiator {
+                    model: ConfigManager.recentFiles
+                    delegate: MenuItem {
+                        required property string modelData
+                        text: modelData
+                        onTriggered: win.confirmThen(function() { editor.openFile(ConfigManager.fileUrl(modelData)) })
+                    }
+                    onObjectAdded: (index, object) => recentMenu.insertItem(index, object)
+                    onObjectRemoved: (index, object) => recentMenu.removeItem(object)
+                }
+            }
             MenuSeparator {}
             MenuItem {
                 text: qsTr("Stress-test scene (1900 shapes)")
@@ -201,6 +238,10 @@ ApplicationWindow {
                 onTriggered: editor.setPlaying(checked)
             }
             MenuItem { text: qsTr("Reset animation"); onTriggered: editor.resetAnimation() }
+        }
+        Menu {
+            title: qsTr("Tools")
+            MenuItem { text: qsTr("Settings…"); onTriggered: settingsDialog.open() }
         }
         Menu {
             id: languageMenu

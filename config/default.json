@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "language": "auto",
+  "camera": {
+    "fovYDeg": 45,
+    "nearPlane": 0.1,
+    "farPlane": 3000,
+    "minDistance": 0.5,
+    "maxDistance": 1500,
+    "orbitDegPerPixel": 0.3,
+    "zoomFactor": 0.9
+  },
+  "grid": {
+    "halfSize": 100,
+    "step": 10
+  },
+  "animation": {
+    "fps": 60
+  },
+  "logging": {
+    "level": "info"
+  },
+  "graphics": {
+    "msaaSamples": 4
+  }
+}

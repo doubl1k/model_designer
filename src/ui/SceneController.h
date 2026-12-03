@@ -101,6 +101,7 @@ private:
     void onSceneEvent(const SceneEvent& event);
     void onAnimationTick();
     void retranslate();
+    void applyAnimationConfig();
     bool readFile(const QUrl& url, QString& path, std::string& content);
 
     EditorViewModel vm_;

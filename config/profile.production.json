@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "_comment": "Эксплуатация",
+  "logging": { "level": "warning" }
+}

@@ -34,24 +34,38 @@ void SceneRenderer::initialize() {
     flatShader_ = std::make_unique<ShaderManager>(QStringLiteral(":/shaders/NormalVertexShader.vert"),
                                                   QStringLiteral(":/shaders/FlatFragmentShader.frag"));
 
+    buildGrid(kGridHalfSize, kGridStep);
+
+    lightMarker_ = std::make_unique<GLStar2D>(1.5f, 0.8f);
+    lightMarker_->load();
+
+    initialized_ = true;
+}
+
+void SceneRenderer::buildGrid(float halfSize, float step) {
+    gridHalfSize_ = halfSize;
+    gridStep_ = step;
+    gridVao_.reset();
+    gridVbo_.reset();
+
     std::vector<float> vertices;
     auto addVertex = [&](float x, float y, float z) {
         const float v[6] = {x, y, z, 0.0f, 1.0f, 0.0f};
         vertices.insert(vertices.end(), v, v + 6);
     };
-    for (float t = -kGridHalfSize; t <= kGridHalfSize + 0.001f; t += kGridStep) {
-        addVertex(t, 0.0f, -kGridHalfSize);
-        addVertex(t, 0.0f, kGridHalfSize);
-        addVertex(-kGridHalfSize, 0.0f, t);
-        addVertex(kGridHalfSize, 0.0f, t);
+    for (float t = -halfSize; t <= halfSize + 0.001f; t += step) {
+        addVertex(t, 0.0f, -halfSize);
+        addVertex(t, 0.0f, halfSize);
+        addVertex(-halfSize, 0.0f, t);
+        addVertex(halfSize, 0.0f, t);
     }
     gridLineVertices_ = static_cast<int>(vertices.size() / 6);
     addVertex(0.0f, 0.0f, 0.0f);  // ось X
-    addVertex(kGridHalfSize, 0.0f, 0.0f);
+    addVertex(halfSize, 0.0f, 0.0f);
     addVertex(0.0f, 0.0f, 0.0f);  // ось Y
-    addVertex(0.0f, kGridHalfSize * 0.3f, 0.0f);
+    addVertex(0.0f, halfSize * 0.3f, 0.0f);
     addVertex(0.0f, 0.0f, 0.0f);  // ось Z
-    addVertex(0.0f, 0.0f, kGridHalfSize);
+    addVertex(0.0f, 0.0f, halfSize);
 
     gridVao_ = std::make_unique<ArrayObject>();
     gridVao_->activate();
@@ -62,11 +76,6 @@ void SceneRenderer::initialize() {
     gridVao_->attachBuffer(gridVbo_);
     gridVao_->deactivate();
     gridVbo_->deactivate();
-
-    lightMarker_ = std::make_unique<GLStar2D>(1.5f, 0.8f);
-    lightMarker_->load();
-
-    initialized_ = true;
 }
 
 void SceneRenderer::release() {
@@ -215,6 +224,10 @@ void SceneRenderer::setFrameUniforms(ShaderManager& shader, const Frame& frame) 
 
 void SceneRenderer::drawGrid(const Frame& frame) {
     if (!settings_.showGrid) return;
+
+    const float half = frame.gridHalfSize > 0.0f ? frame.gridHalfSize : kGridHalfSize;
+    const float step = frame.gridStep > 0.0f ? frame.gridStep : kGridStep;
+    if (half != gridHalfSize_ || step != gridStep_) buildGrid(half, step);
 
     const float luminance =
         0.299f * settings_.background.x + 0.587f * settings_.background.y + 0.114f * settings_.background.z;

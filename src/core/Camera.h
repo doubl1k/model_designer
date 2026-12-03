@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Config.h"
 #include "VecMath.h"
 
 struct Ray {
@@ -19,6 +20,15 @@ public:
 
     static constexpr float kMinDistance = 0.5f;
     static constexpr float kMaxDistance = 1500.0f;
+    static constexpr float kOrbitDegPerPixel = 0.3f;
+    static constexpr float kZoomFactor = 0.9f;
+
+    float minDistance = kMinDistance;
+    float maxDistance = kMaxDistance;
+    float orbitDegPerPixel = kOrbitDegPerPixel;
+    float zoomFactor = kZoomFactor;
+
+    void applyConfig(const config::CameraConfig& c);
 
     Vec3 position() const;
     Vec3 forward() const;

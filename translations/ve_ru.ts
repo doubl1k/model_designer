@@ -383,6 +383,122 @@
         <source>The &quot;objects&quot; field must be an array</source>
         <translation>Поле &quot;objects&quot; должно быть массивом</translation>
     </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Unknown setting '%1' was ignored</source>
+        <translation>Неизвестная настройка «%1» пропущена</translation>
+    </message>
+    <message>
+        <source>Setting '%1' must be a number</source>
+        <translation>Настройка «%1» должна быть числом</translation>
+    </message>
+    <message>
+        <source>Setting '%1' must be an integer</source>
+        <translation>Настройка «%1» должна быть целым числом</translation>
+    </message>
+    <message>
+        <source>Setting '%1' must be a string</source>
+        <translation>Настройка «%1» должна быть строкой</translation>
+    </message>
+    <message>
+        <source>Setting '%1' must be a list of strings</source>
+        <translation>Настройка «%1» должна быть списком строк</translation>
+    </message>
+    <message>
+        <source>Setting '%1' must contain only strings</source>
+        <translation>Настройка «%1» должна содержать только строки</translation>
+    </message>
+    <message>
+        <source>Setting '%1': only the first %2 items are kept</source>
+        <translation>Настройка «%1»: сохранены только первые %2 элементов</translation>
+    </message>
+    <message>
+        <source>Setting '%1': value %2 is outside the allowed range %3 … %4</source>
+        <translation>Настройка «%1»: значение %2 вне допустимого диапазона %3 … %4</translation>
+    </message>
+    <message>
+        <source>Setting '%1': '%2' is not one of: %3</source>
+        <translation>Настройка «%1»: «%2» не входит в допустимые значения: %3</translation>
+    </message>
+    <message>
+        <source>Setting '%1': '%2' is not a language code (expected 'auto', 'en', 'ru', …)</source>
+        <translation>Настройка «%1»: «%2» не является кодом языка (ожидается «auto», «en», «ru», …)</translation>
+    </message>
+    <message>
+        <source>Setting '%1' cannot be set from the command line</source>
+        <translation>Настройку «%1» нельзя задать через командную строку</translation>
+    </message>
+    <message>
+        <source>The configuration root must be an object</source>
+        <translation>Корень конфигурации должен быть объектом</translation>
+    </message>
+    <message>
+        <source>The schemaVersion field must be a non-negative integer</source>
+        <translation>Поле schemaVersion должно быть неотрицательным целым числом</translation>
+    </message>
+    <message>
+        <source>The configuration was created by a newer version of the program (schema v%1)</source>
+        <translation>Конфигурация создана более новой версией программы (схема v%1)</translation>
+    </message>
+    <message>
+        <source>camera.minDistance must be less than camera.maxDistance</source>
+        <translation>camera.minDistance должно быть меньше camera.maxDistance</translation>
+    </message>
+    <message>
+        <source>camera.nearPlane must be less than camera.farPlane</source>
+        <translation>camera.nearPlane должно быть меньше camera.farPlane</translation>
+    </message>
+    <message>
+        <source>grid.step must not exceed grid.halfSize</source>
+        <translation>grid.step не должен превышать grid.halfSize</translation>
+    </message>
+    <message>
+        <source>The grid would have too many lines (grid.halfSize / grid.step must not exceed 200)</source>
+        <translation>В сетке было бы слишком много линий (grid.halfSize / grid.step не должно превышать 200)</translation>
+    </message>
+    <message>
+        <source>Unknown profile '%1' (expected development, testing or production); 'production' is used</source>
+        <translation>Неизвестный профиль «%1» (ожидается development, testing или production); используется «production»</translation>
+    </message>
+    <message>
+        <source>Cannot read the configuration file %1: %2</source>
+        <translation>Не удаётся прочитать файл конфигурации %1: %2</translation>
+    </message>
+    <message>
+        <source>The configuration file is damaged and was moved to %1. Default settings are in use. Details: %2</source>
+        <translation>Файл конфигурации повреждён и перемещён в %1. Используются значения по умолчанию. Подробности: %2</translation>
+    </message>
+    <message>
+        <source>The configuration file %1 is damaged and could not be moved aside (%2). Default settings are in use; changes will not be saved</source>
+        <translation>Файл конфигурации %1 повреждён и не может быть перемещён (%2). Используются значения по умолчанию; изменения сохраняться не будут</translation>
+    </message>
+    <message>
+        <source>No folder for user settings is available. Default settings are in use; changes will not be saved</source>
+        <translation>Каталог для пользовательских настроек недоступен. Используются значения по умолчанию; изменения сохраняться не будут</translation>
+    </message>
+    <message>
+        <source>Failed to save settings to %1: %2</source>
+        <translation>Не удалось сохранить настройки в %1: %2</translation>
+    </message>
+    <message>
+        <source>The setting '%1' will take effect after restart</source>
+        <translation>Настройка «%1» вступит в силу после перезапуска</translation>
+    </message>
+    <message>
+        <source>The changed configuration file was rejected; the previous settings stay in effect. Details: %1</source>
+        <translation>Изменённый файл конфигурации отклонён; продолжают действовать прежние настройки. Подробности: %1</translation>
+    </message>
+    <message>
+        <source>The value of '%1' is saved, but it is currently overridden by %2</source>
+        <translation>Значение «%1» сохранено, но сейчас его перекрывает источник: %2</translation>
+    </message>
+    <message>
+        <source>Command line: %1</source>
+        <translation>Командная строка: %1</translation>
+    </message>
 </context>
 <context>
     <name>ErrorDialog</name>
@@ -637,6 +753,22 @@ Add a shape with the buttons above or open a file (Ctrl+O)</source>
         <source>RMB — rotate · MMB — pan · wheel — zoom · LMB — select/drag (X/Y/Z — along axis) · Del — delete</source>
         <translation>ПКМ — вращение · СКМ — перемещение · колесо — масштаб · ЛКМ — выбор/перетаскивание (X/Y/Z — вдоль оси) · Del — удаление</translation>
     </message>
+    <message>
+        <source>Recent files</source>
+        <translation>Недавние файлы</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Настройки</translation>
+    </message>
+    <message>
+        <source>Settings…</source>
+        <translation>Настройки…</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>Сервис</translation>
+    </message>
 </context>
 <context>
     <name>ObjectList</name>
@@ -764,6 +896,53 @@ Add a shape with the buttons above or open a file (Ctrl+O)</source>
         <location filename="../src/gl/ShaderManager.cpp" line="47"/>
         <source>Failed to link shader program: %1</source>
         <translation>Не удалось скомпоновать шейдерную программу: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsDialog</name>
+    <message>
+        <source>Settings</source>
+        <translation>Настройки</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Язык</translation>
+    </message>
+    <message>
+        <source>System default</source>
+        <translation>Системный</translation>
+    </message>
+    <message>
+        <source>Field of view (°)</source>
+        <translation>Угол обзора (°)</translation>
+    </message>
+    <message>
+        <source>Camera rotation sensitivity (°/pixel)</source>
+        <translation>Чувствительность вращения камеры (°/пиксель)</translation>
+    </message>
+    <message>
+        <source>Grid step</source>
+        <translation>Шаг сетки</translation>
+    </message>
+    <message>
+        <source>Log level</source>
+        <translation>Уровень логов</translation>
+    </message>
+    <message>
+        <source>Some changes will take effect after restart.</source>
+        <translation>Часть изменений вступит в силу после перезапуска.</translation>
+    </message>
+    <message>
+        <source>Reset to defaults</source>
+        <translation>Сбросить к умолчанию</translation>
+    </message>
+    <message>
+        <source>Settings file: %1</source>
+        <translation>Файл настроек: %1</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>Источник: %1</translation>
     </message>
 </context>
 </TS>

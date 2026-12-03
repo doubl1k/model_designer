@@ -24,6 +24,8 @@ public:
         QMatrix4x4 projection;
         QVector3D cameraPos;
         double animationFrames = 0.0;
+        float gridHalfSize = 0.0f;
+        float gridStep = 0.0f;
         int selectedId = 0;
         QSize size;
     };
@@ -65,6 +67,7 @@ private:
     std::unique_ptr<GLPrimitive> makePrimitive(const Request& request) const;
     QMatrix4x4 modelMatrix(const Item& item, double animationFrames) const;
     void setFrameUniforms(ShaderManager& shader, const Frame& frame);
+    void buildGrid(float halfSize, float step);
     void drawGrid(const Frame& frame);
     void drawItems(const Frame& frame, bool idPass);
     void prepareState();
@@ -85,6 +88,8 @@ private:
     std::unique_ptr<ArrayObject> gridVao_;
     std::shared_ptr<BufferObject> gridVbo_;
     int gridLineVertices_ = 0;
+    float gridHalfSize_ = 0.0f;
+    float gridStep_ = 0.0f;
 
     std::unique_ptr<GLStar2D> lightMarker_;
     std::unique_ptr<QOpenGLFramebufferObject> idFbo_;

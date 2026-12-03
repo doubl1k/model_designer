@@ -11,6 +11,7 @@
 #include <QQuickOpenGLUtils>
 #include <QWheelEvent>
 
+#include "ConfigManager.h"
 #include "SceneController.h"
 #include "gl/SceneRenderer.h"
 
@@ -23,7 +24,7 @@ public:
     QOpenGLFramebufferObject* createFramebufferObject(const QSize& size) override {
         QOpenGLFramebufferObjectFormat format;
         format.setAttachment(QOpenGLFramebufferObject::CombinedDepthStencil);
-        format.setSamples(4);
+        format.setSamples(ConfigManager::instance()->startupMsaaSamples());
         return new QOpenGLFramebufferObject(size, format);
     }
 
@@ -31,6 +32,8 @@ public:
         auto* viewport = static_cast<SceneViewport*>(item);
         item_ = viewport;
         camera_ = viewport->camera_;
+        gridHalfSize_ = viewport->gridHalfSize_;
+        gridStep_ = viewport->gridStep_;
         itemSize_ = QSizeF(viewport->width(), viewport->height());
 
         pickRequested_ = viewport->pickPending_;
@@ -73,6 +76,8 @@ public:
         frame.projection.perspective(camera_.fovYDeg, aspect, camera_.nearPlane, camera_.farPlane);
         frame.cameraPos = toQ(camera_.position());
         frame.animationFrames = animationFrames_;
+        frame.gridHalfSize = gridHalfSize_;
+        frame.gridStep = gridStep_;
         frame.selectedId = selectedId_;
 
         if (pickRequested_ && itemSize_.width() > 0 && itemSize_.height() > 0) {
@@ -95,6 +100,8 @@ private:
     SceneRenderer renderer_;
     QPointer<SceneViewport> item_;
     OrbitCamera camera_;
+    float gridHalfSize_ = 0.0f;
+    float gridStep_ = 0.0f;
     QSizeF itemSize_;
     int selectedId_ = 0;
     double animationFrames_ = 0.0;
@@ -108,6 +115,17 @@ SceneViewport::SceneViewport(QQuickItem* parent) : QQuickFramebufferObject(paren
     setAcceptedMouseButtons(Qt::AllButtons);
     setActiveFocusOnTab(true);
     setFlag(QQuickItem::ItemAcceptsInputMethod, false);
+
+    applyConfig();
+    connect(ConfigManager::instance(), &ConfigManager::configChanged, this, &SceneViewport::applyConfig);
+}
+
+void SceneViewport::applyConfig() {
+    const auto cfg = ConfigManager::instance()->snapshot();
+    camera_.applyConfig(cfg->camera);
+    gridHalfSize_ = static_cast<float>(cfg->grid.halfSize);
+    gridStep_ = static_cast<float>(cfg->grid.step);
+    update();
 }
 
 QQuickFramebufferObject::Renderer* SceneViewport::createRenderer() const { return new ViewportRenderer; }

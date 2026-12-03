@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "_comment": "Пример личного config.json",
+  "language": "ru",
+  "camera": { "fovYDeg": 60 },
+  "grid": { "step": 5 },
+  "logging": { "level": "debug" }
+}

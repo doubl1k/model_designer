@@ -26,6 +26,8 @@ add_library(ve_core STATIC
     src/core/SceneSerializer.h     src/core/SceneSerializer.cpp
     src/core/SampleScenes.h        src/core/SampleScenes.cpp
     src/core/EditorViewModel.h     src/core/EditorViewModel.cpp
+    src/core/Config.h              src/core/Config.cpp
+    src/core/ConfigStore.h         src/core/ConfigStore.cpp
 )
 target_include_directories(ve_core PUBLIC src/core)
 
@@ -40,6 +42,10 @@ if(VE_BUILD_TESTS)
     add_executable(ve_editor_tests tests/test_editor.cpp)
     target_link_libraries(ve_editor_tests PRIVATE ve_core)
     add_test(NAME editor COMMAND ve_editor_tests)
+
+    add_executable(ve_config_tests tests/test_config.cpp)
+    target_link_libraries(ve_config_tests PRIVATE ve_core)
+    add_test(NAME config COMMAND ve_config_tests WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 endif()
 
 # приложение (Qt 6.5+, QML)
@@ -70,6 +76,7 @@ if(VE_BUILD_APP)
             src/ui/SceneViewport.h    src/ui/SceneViewport.cpp
             src/ui/LanguageManager.h  src/ui/LanguageManager.cpp
             src/ui/Translations.h     src/ui/Translations.cpp
+            src/ui/ConfigManager.h    src/ui/ConfigManager.cpp
         QML_FILES
             qml/Main.qml
             qml/NumberField.qml
@@ -78,6 +85,7 @@ if(VE_BUILD_APP)
             qml/PropertyPanel.qml
             qml/ObjectList.qml
             qml/ErrorDialog.qml
+            qml/SettingsDialog.qml
     )
 
     qt_add_resources(ve_course shaders
@@ -87,6 +95,19 @@ if(VE_BUILD_APP)
             shaders/NormalVertexShader.vert
             shaders/NormalFragmentShader.frag
             shaders/FlatFragmentShader.frag
+    )
+
+    qt_add_resources(ve_course config
+        PREFIX /config
+        BASE config
+        FILES
+            config/default.json
+            config/profile.development.json
+            config/profile.testing.json
+            config/profile.production.json
+    )
+    add_custom_command(TARGET ve_course POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/config $<TARGET_FILE_DIR:ve_course>/config
     )
 
     qt_add_translations(ve_course
@@ -105,5 +126,17 @@ if(VE_BUILD_APP)
 
     if(WIN32)
         set_target_properties(ve_course PROPERTIES WIN32_EXECUTABLE ON)
+    endif()
+
+    if(VE_BUILD_TESTS)
+        find_package(Qt6 6.5 REQUIRED COMPONENTS Test)
+        qt_add_executable(ve_config_manager_tests
+            tests/test_config_manager.cpp
+            src/ui/ConfigManager.h src/ui/ConfigManager.cpp
+            src/ui/Translations.h  src/ui/Translations.cpp
+        )
+        target_include_directories(ve_config_manager_tests PRIVATE src src/ui)
+        target_link_libraries(ve_config_manager_tests PRIVATE ve_core Qt6::Core Qt6::Qml Qt6::Test)
+        add_test(NAME config_manager COMMAND ve_config_manager_tests WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
     endif()
 endif()

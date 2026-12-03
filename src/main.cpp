@@ -5,6 +5,7 @@
 #include <QSurfaceFormat>
 #include <QtQuickControls2/QQuickStyle>
 
+#include "ConfigManager.h"
 #include "LanguageManager.h"
 
 int main(int argc, char* argv[]) {
@@ -20,6 +21,10 @@ int main(int argc, char* argv[]) {
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("3D Constructor"));
     app.setOrganizationName(QStringLiteral("VE"));
+
+    ConfigManager* config = ConfigManager::instance();
+    if (!config->initialize(app.arguments())) return config->exitCode();
+
     LanguageManager::instance()->loadInitialLanguage();
     QQuickStyle::setStyle(QStringLiteral("Fusion"));
 

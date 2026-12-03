@@ -46,12 +46,15 @@ private:
     friend class ViewportRenderer;
 
     void requestPick(const QPointF& pos);
+    void applyConfig();
     void cameraChanged();
     void stopInteraction();
     int axisFromKey(const QKeyEvent* event) const;
 
     QPointer<SceneController> controller_;
     OrbitCamera camera_;
+    float gridHalfSize_ = 0.0f;
+    float gridStep_ = 0.0f;
 
     QPointF lastPos_;
     QPointF pressPos_;

@@ -4,7 +4,6 @@
 
 namespace {
 constexpr float kDegToRad = 3.14159265358979323846f / 180.0f;
-constexpr float kOrbitDegPerPixel = 0.3f;
 }  // namespace
 
 Vec3 OrbitCamera::position() const {
@@ -21,8 +20,8 @@ Vec3 OrbitCamera::right() const { return normalized(cross(forward(), Vec3{0.0f, 
 Vec3 OrbitCamera::up() const { return cross(right(), forward()); }
 
 void OrbitCamera::orbit(float dxPixels, float dyPixels) {
-    yawDeg -= dxPixels * kOrbitDegPerPixel;
-    pitchDeg = std::clamp(pitchDeg + dyPixels * kOrbitDegPerPixel, -89.0f, 89.0f);
+    yawDeg -= dxPixels * orbitDegPerPixel;
+    pitchDeg = std::clamp(pitchDeg + dyPixels * orbitDegPerPixel, -89.0f, 89.0f);
 
     while (yawDeg > 180.0f) yawDeg -= 360.0f;
     while (yawDeg <= -180.0f) yawDeg += 360.0f;
@@ -35,7 +34,18 @@ void OrbitCamera::pan(float dxPixels, float dyPixels, float viewportHeightPixels
 }
 
 void OrbitCamera::zoom(float steps) {
-    distance = std::clamp(distance * std::pow(0.9f, steps), kMinDistance, kMaxDistance);
+    distance = std::clamp(distance * std::pow(zoomFactor, steps), minDistance, maxDistance);
+}
+
+void OrbitCamera::applyConfig(const config::CameraConfig& c) {
+    fovYDeg = static_cast<float>(c.fovYDeg);
+    nearPlane = static_cast<float>(c.nearPlane);
+    farPlane = static_cast<float>(c.farPlane);
+    minDistance = static_cast<float>(c.minDistance);
+    maxDistance = static_cast<float>(c.maxDistance);
+    orbitDegPerPixel = static_cast<float>(c.orbitDegPerPixel);
+    zoomFactor = static_cast<float>(c.zoomFactor);
+    distance = std::clamp(distance, minDistance, maxDistance);
 }
 
 void OrbitCamera::reset() {
@@ -48,7 +58,7 @@ void OrbitCamera::reset() {
 void OrbitCamera::frame(const Vec3& center, float radius) {
     target = center;
     const float r = std::max(radius, 0.5f);
-    distance = std::clamp(r / std::sin(fovYDeg * kDegToRad * 0.5f) * 1.2f, kMinDistance, kMaxDistance);
+    distance = std::clamp(r / std::sin(fovYDeg * kDegToRad * 0.5f) * 1.2f, minDistance, maxDistance);
 }
 
 Ray OrbitCamera::screenRay(float x, float y, float w, float h) const {

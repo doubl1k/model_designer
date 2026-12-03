@@ -3,9 +3,9 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QLocale>
-#include <QSettings>
 #include <QVariantMap>
 
+#include "ConfigManager.h"
 #include "Translations.h"
 #include "core/Requests.h"
 
@@ -24,6 +24,7 @@ QString displayName(const QString& code) {
 
 LanguageManager::LanguageManager(QObject* parent) : QObject(parent), language_(kSourceLanguage) {
     setDefaultNameResolver([](const std::string& key) { return translations::text(key).toStdString(); });
+    connect(ConfigManager::instance(), &ConfigManager::configChanged, this, &LanguageManager::applyFromConfig);
 }
 
 LanguageManager* LanguageManager::instance() {
@@ -78,15 +79,22 @@ void LanguageManager::apply(const QString& code) {
 }
 
 void LanguageManager::loadInitialLanguage() {
-    const QString saved = QSettings().value(QStringLiteral("language")).toString();
-    apply(availableCodes().contains(saved) ? saved : detectSystemLanguage());
+    const QString configured = ConfigManager::instance()->language();
+    apply(availableCodes().contains(configured) ? configured : detectSystemLanguage());
+}
+
+void LanguageManager::applyFromConfig() {
+    const QString configured = ConfigManager::instance()->language();
+    const QString target = availableCodes().contains(configured) ? configured : detectSystemLanguage();
+    if (target == language_) return;
+    apply(target);
+    if (engine_) engine_->retranslate();
+    emit languageChanged();
 }
 
 void LanguageManager::setLanguage(const QString& code) {
     const QString target = availableCodes().contains(code) ? code : QString(kSourceLanguage);
-    if (target == language_) return;
-    apply(target);
-    QSettings().setValue(QStringLiteral("language"), language_);
-    if (engine_) engine_->retranslate();
-    emit languageChanged();
+    if (target == language_ && ConfigManager::instance()->language() == target) return;
+    ConfigManager::instance()->setLanguage(target);
+    applyFromConfig();
 }

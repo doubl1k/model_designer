@@ -26,6 +26,7 @@ public:
     QVariantList languages() const;
 
     void loadInitialLanguage();
+    void applyFromConfig();
 
 signals:
     void languageChanged();
