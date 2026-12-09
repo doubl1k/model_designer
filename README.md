@@ -1,8 +1,8 @@
 # 3D Constructor — редактор сцены на C++ / Qt 6 / QML
 
-Порт курсового проекта `ve_course` (C#, WPF, OpenTK), доработанный до редактора: сцена встроена в
-окно, фигуры выбираются и двигаются мышью, свойства правятся в панели справа, есть отмена/повтор
-и версионированный JSON-формат. Подробности — в `docs/DOCUMENTATION.pdf` (или `.md`).
+Редактор 3D-сцен из простых фигур: сцена встроена в окно, фигуры выбираются и двигаются мышью,
+свойства правятся в панели справа, есть отмена/повтор и версионированный JSON-формат.
+Подробности — в `docs/DOCUMENTATION.pdf` (или `.md`).
 
 ## Сборка
 
@@ -37,21 +37,6 @@ cmake --build build-tests && ctest --test-dir build-tests --output-on-failure
 | `shaders` | GLSL: освещение с нормальной матрицей, плоская заливка (ID-проход, сетка) |
 | `tests` | тесты ядра: `test_core.cpp` (геометрия, CSV/TXT), `test_editor.cpp` (сцена, undo, JSON, камера, перетаскивание) |
 
-## Соответствие файлам C#-версии
-
-| C# | C++ |
-|---|---|
-| `models/PrimitiveRequests/*` | `src/core/Requests.*` |
-| `models/VertexesIndexes/*` | `src/core/Geometry.*` |
-| `Services/FileIO/PrimitiveSerializer.cs` | `src/core/PrimitiveSerializer.*` (старые CSV/TXT), `SceneSerializer.*` (JSON) |
-| `ViewModels/MainViewModel.cs` | `src/core/EditorViewModel.*` (логика), `src/ui/SceneController.*` (мост к QML) |
-| `MainWindow.xaml(.cs)` | `qml/*.qml` |
-| `Services/OpenTK/GLObjects/*` | `src/gl/BufferObject.*`, `ArrayObject.*` |
-| `Services/OpenTK/Primetives/*` | `src/gl/GLPrimitive.*`, `GLPrimitives.*` |
-| `Services/OpenTK/Shaders/*` | `src/gl/ShaderManager.*`, `shaders/*` (в ресурсах Qt) |
-| `Services/OpenTK/CameraMovement/*` | `src/core/Camera.*` (орбитальная камера) |
-| `Services/OpenTK/Windows/GLWindow.cs` | `src/ui/SceneViewport.*`, `src/gl/SceneRenderer.*` |
-
 ## Управление
 
 ПКМ — вращение, СКМ — сдвиг, колесо — зум, ЛКМ — выбор и перетаскивание (X/Y/Z — по оси,
@@ -62,4 +47,3 @@ Ctrl+O/S — открыть/сохранить. Клик в пустое мес�
 
 * Нет гизмо со стрелками и ручками растяжения (масштаб задаётся числами).
 * Выбирается одна фигура; маркер света мышью не выбирается.
-* Справка (`Help/index.html`) из прежней версии не переносилась — её не было в архиве исходников.
