@@ -41,15 +41,15 @@
     {
       "type": "CylinderRequest",
       "name": "Цилиндр #3",
-      "position": [2, 0, 2],
+      "position": [1.9859297, 0, 2.0177526],
       "rotation": [90, 0, 0],
-      "rotationSpeed": [0, 0, 0],
+      "rotationSpeed": [0, 10, 0],
       "scale": [1, 1, 1],
       "color": [0.8, 0.8, 0.8, 1],
       "shape": {
         "radius": 0.6,
         "height": 0.3,
-        "segments": 32
+        "segments": 10
       }
     },
     {
@@ -57,7 +57,7 @@
       "name": "Цилиндр #4",
       "position": [2, 0, -2],
       "rotation": [90, 0, 0],
-      "rotationSpeed": [0, 0, 0],
+      "rotationSpeed": [0, -10, 0],
       "scale": [1, 1, 1],
       "color": [0.8, 0.8, 0.8, 1],
       "shape": {
@@ -69,7 +69,7 @@
     {
       "type": "CubeRequest",
       "name": "Куб #1",
-      "position": [1, -2, -0.012],
+      "position": [1, -2, 0],
       "rotation": [0, 0, 0],
       "rotationSpeed": [0, 0, 0],
       "scale": [1, 1, 1],
@@ -79,18 +79,43 @@
       }
     },
     {
-      "type": "TorusRequest",
-      "name": "Тор #1",
-      "position": [1.1, -4.731, 0],
+      "type": "SphereRequest",
+      "name": "Сфера #302",
+      "position": [1, -2, 0],
       "rotation": [0, 0, 0],
       "rotationSpeed": [0, 0, 0],
       "scale": [1, 1, 1],
-      "color": [0.8588388, 0.7062486, 0.7062486, 1],
+      "color": [0.8, 0.8, 0.8, 1],
       "shape": {
-        "majorRadius": 3,
-        "minorRadius": 0.8,
-        "segments": 32,
-        "sides": 32
+        "radius": 2.4,
+        "slices": 32,
+        "stacks": 32
+      }
+    },
+    {
+      "type": "CubeRequest",
+      "name": "Куб #1303",
+      "position": [10, 0, 0],
+      "rotation": [0, 0, 0],
+      "rotationSpeed": [2, 0, 2],
+      "scale": [1, 1, 1],
+      "color": [0.8, 0.8, 0.8, 1],
+      "shape": {
+        "side": 1.4
+      }
+    },
+    {
+      "type": "CylinderRequest",
+      "name": "Цилиндр #5",
+      "position": [10, 0, 0],
+      "rotation": [0, 0, 0],
+      "rotationSpeed": [2, 0, 2],
+      "scale": [1, 1, 1],
+      "color": [0.8, 0.8, 0.8, 1],
+      "shape": {
+        "radius": 2,
+        "height": 1,
+        "segments": 32
       }
     }
   ]

@@ -21,6 +21,7 @@ int main(int argc, char* argv[]) {
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("3D Constructor"));
     app.setOrganizationName(QStringLiteral("VE"));
+    app.setApplicationVersion(QStringLiteral(VE_VERSION));
 
     ConfigManager* config = ConfigManager::instance();
     if (!config->initialize(app.arguments())) return config->exitCode();

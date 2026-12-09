@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(ve_course_qt LANGUAGES CXX)
+project(ve_course_qt VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -126,7 +126,18 @@ if(VE_BUILD_APP)
 
     if(WIN32)
         set_target_properties(ve_course PROPERTIES WIN32_EXECUTABLE ON)
+
+        enable_language(RC)
+        set(VE_VERSION_COMMA "${PROJECT_VERSION_MAJOR},${PROJECT_VERSION_MINOR},${PROJECT_VERSION_PATCH},0")
+        configure_file(packaging/windows/version.rc.in ${CMAKE_BINARY_DIR}/version.rc @ONLY)
+        target_sources(ve_course PRIVATE ${CMAKE_BINARY_DIR}/version.rc)
     endif()
+
+    # версия доступна в коде как VE_VERSION
+    target_compile_definitions(ve_course PRIVATE VE_VERSION="${PROJECT_VERSION}")
+
+    install(TARGETS ve_course RUNTIME DESTINATION .)
+    install(DIRECTORY ${CMAKE_SOURCE_DIR}/config DESTINATION .)
 
     if(VE_BUILD_TESTS)
         find_package(Qt6 6.5 REQUIRED COMPONENTS Test)

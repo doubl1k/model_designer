@@ -76,3 +76,4 @@ compile_commands.json
 todo/
 tests/
 .qtcreator/
+packaging/
