@@ -51,7 +51,7 @@ endif()
 # приложение (Qt 6.5+, QML)
 option(VE_BUILD_APP "Build the Qt application" ON)
 if(VE_BUILD_APP)
-    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 OpenGL LinguistTools)
+    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 OpenGL Network LinguistTools)
 
     qt_standard_project_setup(REQUIRES 6.5)
 
@@ -77,6 +77,7 @@ if(VE_BUILD_APP)
             src/ui/LanguageManager.h  src/ui/LanguageManager.cpp
             src/ui/Translations.h     src/ui/Translations.cpp
             src/ui/ConfigManager.h    src/ui/ConfigManager.cpp
+            src/ui/UpdateManager.h    src/ui/UpdateManager.cpp
         QML_FILES
             qml/Main.qml
             qml/NumberField.qml
@@ -86,6 +87,7 @@ if(VE_BUILD_APP)
             qml/ObjectList.qml
             qml/ErrorDialog.qml
             qml/SettingsDialog.qml
+            qml/UpdateDialog.qml
     )
 
     qt_add_resources(ve_course shaders
@@ -122,7 +124,7 @@ if(VE_BUILD_APP)
         src/gl
     )
     target_link_libraries(ve_course PRIVATE ve_core
-        Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::OpenGL)
+        Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::OpenGL Qt6::Network)
 
     if(WIN32)
         set_target_properties(ve_course PROPERTIES WIN32_EXECUTABLE ON)
@@ -134,10 +136,20 @@ if(VE_BUILD_APP)
     endif()
 
     # версия доступна в коде как VE_VERSION
-    target_compile_definitions(ve_course PRIVATE VE_VERSION="${PROJECT_VERSION}")
+    set(VE_UPDATE_REPO "doubl1k/model_designer" CACHE STRING "GitHub repository with releases (owner/name)")
+    set(VE_UPDATE_SIGNER_THUMBPRINT "" CACHE STRING "Pinned code-signing certificate thumbprint(s)")
+    target_compile_definitions(ve_course PRIVATE
+        VE_VERSION="${PROJECT_VERSION}"
+        VE_UPDATE_REPO="${VE_UPDATE_REPO}"
+        VE_UPDATE_SIGNER_THUMBPRINT="${VE_UPDATE_SIGNER_THUMBPRINT}")
 
     install(TARGETS ve_course RUNTIME DESTINATION .)
     install(DIRECTORY ${CMAKE_SOURCE_DIR}/config DESTINATION .)
+
+    if(MSVC)
+        set(CMAKE_INSTALL_SYSTEM_RUNTIME_DESTINATION .)
+        include(InstallRequiredSystemLibraries)
+    endif()
 
     if(VE_BUILD_TESTS)
         find_package(Qt6 6.5 REQUIRED COMPONENTS Test)
@@ -149,5 +161,13 @@ if(VE_BUILD_APP)
         target_include_directories(ve_config_manager_tests PRIVATE src src/ui)
         target_link_libraries(ve_config_manager_tests PRIVATE ve_core Qt6::Core Qt6::Qml Qt6::Test)
         add_test(NAME config_manager COMMAND ve_config_manager_tests WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+
+        qt_add_executable(ve_update_tests
+            tests/test_update_manager.cpp
+            src/ui/UpdateManager.h src/ui/UpdateManager.cpp
+        )
+        target_include_directories(ve_update_tests PRIVATE src/ui)
+        target_link_libraries(ve_update_tests PRIVATE Qt6::Core Qt6::Network Qt6::Qml Qt6::Test)
+        add_test(NAME update_manager COMMAND ve_update_tests)
     endif()
 endif()

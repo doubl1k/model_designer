@@ -46,6 +46,10 @@ struct GraphicsConfig {
     int msaaSamples = 4;
 };
 
+struct UpdatesConfig {
+    std::string autoCheck = "on";
+};
+
 struct PathsConfig {
     std::string lastOpenDir;
 };
@@ -57,6 +61,7 @@ struct AppConfig {
     AnimationConfig animation;
     LoggingConfig logging;
     GraphicsConfig graphics;
+    UpdatesConfig updates;
     PathsConfig paths;
     std::vector<std::string> recentFiles;
 };

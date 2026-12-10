@@ -26,6 +26,7 @@ class ConfigManager : public QObject {
     Q_PROPERTY(double orbitDegPerPixel READ orbitDegPerPixel WRITE setOrbitDegPerPixel NOTIFY configChanged)
     Q_PROPERTY(double gridStep READ gridStep WRITE setGridStep NOTIFY configChanged)
     Q_PROPERTY(QString logLevel READ logLevel WRITE setLogLevel NOTIFY configChanged)
+    Q_PROPERTY(bool autoCheckUpdates READ autoCheckUpdates WRITE setAutoCheckUpdates NOTIFY configChanged)
     Q_PROPERTY(QStringList recentFiles READ recentFiles NOTIFY configChanged)
     Q_PROPERTY(QString lastOpenDir READ lastOpenDir NOTIFY configChanged)
     Q_PROPERTY(QUrl lastOpenDirUrl READ lastOpenDirUrl NOTIFY configChanged)
@@ -68,6 +69,8 @@ public:
     void setGridStep(double v) { setValue(QStringLiteral("grid.step"), v); }
     QString logLevel() const;
     void setLogLevel(const QString& v) { setValue(QStringLiteral("logging.level"), v); }
+    bool autoCheckUpdates() const;
+    void setAutoCheckUpdates(bool v) { setValue(QStringLiteral("updates.autoCheck"), v ? QStringLiteral("on") : QStringLiteral("off")); }
     QStringList recentFiles() const;
     QString lastOpenDir() const;
     QUrl lastOpenDirUrl() const;

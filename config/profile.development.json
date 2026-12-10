@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
   "_comment": "Разработка",
-  "logging": { "level": "debug" }
+  "logging": { "level": "debug" },
+  "updates": { "autoCheck": "off" }
 }

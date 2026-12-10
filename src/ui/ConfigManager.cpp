@@ -134,6 +134,7 @@ QString ConfigManager::language() const { return fromStd(snapshot()->language); 
 double ConfigManager::fovYDeg() const { return snapshot()->camera.fovYDeg; }
 double ConfigManager::orbitDegPerPixel() const { return snapshot()->camera.orbitDegPerPixel; }
 double ConfigManager::gridStep() const { return snapshot()->grid.step; }
+bool ConfigManager::autoCheckUpdates() const { return snapshot()->updates.autoCheck == "on"; }
 QString ConfigManager::logLevel() const { return fromStd(snapshot()->logging.level); }
 QString ConfigManager::lastOpenDir() const { return fromStd(snapshot()->paths.lastOpenDir); }
 

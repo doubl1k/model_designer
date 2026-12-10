@@ -101,6 +101,8 @@ const std::vector<ParamDesc>& table() {
          "logLevel", false, GET_STR(logging.level), SET_STR(logging.level)},
         {"graphics.msaaSamples", ParamKind::Integer, 0, 8, nullptr, false, "msaa", nullptr, false,
          GET_NUM(graphics.msaaSamples), SET_INT(graphics.msaaSamples)},
+        {"updates.autoCheck", ParamKind::Enum, 0, 0, "on|off", true, "auto-update-check", nullptr, false,
+         GET_STR(updates.autoCheck), SET_STR(updates.autoCheck)},
         {"paths.lastOpenDir", ParamKind::Text, 0, 0, nullptr, true, nullptr, "lastOpenDir", true,
          GET_STR(paths.lastOpenDir), SET_STR(paths.lastOpenDir)},
         {"recentFiles", ParamKind::List, 0, 0, nullptr, true, nullptr, "recent", true, GET_LST(recentFiles),

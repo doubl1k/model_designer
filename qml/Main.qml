@@ -28,6 +28,29 @@ ApplicationWindow {
 
     SettingsDialog { id: settingsDialog }
 
+    UpdateDialog {
+        id: updateDialog
+        onInstallRequested: win.confirmThen(function() {
+            win.quitConfirmed = true
+            if (!UpdateManager.launchInstaller()) {
+                win.quitConfirmed = false
+                updateDialog.open()
+            }
+        })
+    }
+
+    Connections {
+        target: UpdateManager
+        function onUpdateAvailable() { updateDialog.open() }
+    }
+
+    Timer {
+        interval: 4000
+        running: ConfigManager.autoCheckUpdates
+        repeat: false
+        onTriggered: UpdateManager.checkForUpdates(true)
+    }
+
     Connections {
         target: ConfigManager
         function onErrorOccurred(message) { errorDialog.show(message) }
@@ -263,6 +286,16 @@ ApplicationWindow {
         }
         Menu {
             title: qsTr("Help")
+            MenuItem {
+                text: qsTr("Check for updates…")
+                onTriggered: { updateDialog.open(); UpdateManager.checkForUpdates(false) }
+            }
+            MenuItem {
+                text: qsTr("About 3D Constructor")
+                onTriggered: errorDialog.show(qsTr("3D Constructor, version %1").arg(UpdateManager.currentVersion),
+                                              qsTr("About"))
+            }
+            MenuSeparator {}
             MenuItem {
                 text: qsTr("Controls")
                 onTriggered: errorDialog.show(

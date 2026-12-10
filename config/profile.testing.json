@@ -2,5 +2,6 @@
   "schemaVersion": 1,
   "_comment": "Тестирование",
   "logging": { "level": "info" },
-  "animation": { "fps": 30 }
+  "animation": { "fps": 30 },
+  "updates": { "autoCheck": "off" }
 }

@@ -86,6 +86,14 @@ Dialog {
             }
         }
 
+        CheckBox {
+            text: qsTr("Check for updates on startup")
+            checked: ConfigManager.autoCheckUpdates
+            onToggled: ConfigManager.autoCheckUpdates = checked
+            ToolTip.visible: hovered
+            ToolTip.text: dialog.sourceHint("updates.autoCheck")
+        }
+
         Label {
             Layout.fillWidth: true
             visible: ConfigManager.restartPending

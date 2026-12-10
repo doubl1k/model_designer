@@ -76,4 +76,8 @@ compile_commands.json
 todo/
 tests/
 .qtcreator/
-packaging/
+
+# Build outputs and secrets
+dist/
+*.pfx
+packaging/windows/cert/

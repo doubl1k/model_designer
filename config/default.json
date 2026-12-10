@@ -22,5 +22,8 @@
   },
   "graphics": {
     "msaaSamples": 4
+  },
+  "updates": {
+    "autoCheck": "on"
   }
 }

@@ -769,6 +769,22 @@ Add a shape with the buttons above or open a file (Ctrl+O)</source>
         <source>Tools</source>
         <translation>Сервис</translation>
     </message>
+    <message>
+        <source>Check for updates…</source>
+        <translation>Проверить обновления…</translation>
+    </message>
+    <message>
+        <source>About 3D Constructor</source>
+        <translation>О программе 3D Constructor</translation>
+    </message>
+    <message>
+        <source>3D Constructor, version %1</source>
+        <translation>3D Constructor, версия %1</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>О программе</translation>
+    </message>
 </context>
 <context>
     <name>ObjectList</name>
@@ -943,6 +959,117 @@ Add a shape with the buttons above or open a file (Ctrl+O)</source>
     <message>
         <source>Source: %1</source>
         <translation>Источник: %1</translation>
+    </message>
+    <message>
+        <source>Check for updates on startup</source>
+        <translation>Проверять обновления при запуске</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateDialog</name>
+    <message>
+        <source>Software update</source>
+        <translation>Обновление программы</translation>
+    </message>
+    <message>
+        <source>Could not reach the update server. Check your internet connection.</source>
+        <translation>Не удалось подключиться к серверу обновлений. Проверьте подключение к интернету.</translation>
+    </message>
+    <message>
+        <source>The update server returned an unexpected response.</source>
+        <translation>Сервер обновлений вернул непредусмотренный ответ.</translation>
+    </message>
+    <message>
+        <source>The release has an invalid version number.</source>
+        <translation>У релиза некорректный номер версии.</translation>
+    </message>
+    <message>
+        <source>The release does not contain the installer files.</source>
+        <translation>В релизе нет файлов установщика.</translation>
+    </message>
+    <message>
+        <source>The release points to an untrusted download address.</source>
+        <translation>Релиз указывает на недоверенный адрес загрузки.</translation>
+    </message>
+    <message>
+        <source>The release has no checksum for the installer.</source>
+        <translation>В релизе нет контрольной суммы установщика.</translation>
+    </message>
+    <message>
+        <source>The downloaded file is damaged or was modified (checksum mismatch). It was deleted.</source>
+        <translation>Загруженный файл повреждён или изменён (контрольная сумма не совпала). Файл удалён.</translation>
+    </message>
+    <message>
+        <source>The installer is not signed by the expected publisher. It was deleted.</source>
+        <translation>Установщик подписан не тем издателем, которому доверяет программа. Файл удалён.</translation>
+    </message>
+    <message>
+        <source>The installer is unexpectedly large. Download cancelled.</source>
+        <translation>Установщик имеет неожиданно большой размер. Загрузка отменена.</translation>
+    </message>
+    <message>
+        <source>Could not write the downloaded file to disk.</source>
+        <translation>Не удалось записать загруженный файл на диск.</translation>
+    </message>
+    <message>
+        <source>Installing updates is supported on Windows only.</source>
+        <translation>Установка обновлений поддерживается только в Windows.</translation>
+    </message>
+    <message>
+        <source>Could not start the installer.</source>
+        <translation>Не удалось запустить установщик.</translation>
+    </message>
+    <message>
+        <source>Update failed.</source>
+        <translation>Не удалось выполнить обновление.</translation>
+    </message>
+    <message>
+        <source>Checking for updates…</source>
+        <translation>Проверка обновлений…</translation>
+    </message>
+    <message>
+        <source>You have the latest version (%1).</source>
+        <translation>У вас последняя версия (%1).</translation>
+    </message>
+    <message>
+        <source>Version %1 is available. You have %2.</source>
+        <translation>Доступна версия %1. У вас установлена %2.</translation>
+    </message>
+    <message>
+        <source>Downloading version %1…</source>
+        <translation>Загрузка версии %1…</translation>
+    </message>
+    <message>
+        <source>Verifying the downloaded file…</source>
+        <translation>Проверка загруженного файла…</translation>
+    </message>
+    <message>
+        <source>Version %1 is downloaded and verified. The program will close and restart after installation.</source>
+        <translation>Версия %1 загружена и проверена. Программа закроется и запустится снова после установки.</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Скачать</translation>
+    </message>
+    <message>
+        <source>Install and restart</source>
+        <translation>Установить и перезапустить</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Try again</source>
+        <translation>Повторить</translation>
+    </message>
+    <message>
+        <source>Later</source>
+        <translation>Позже</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрыть</translation>
     </message>
 </context>
 </TS>
