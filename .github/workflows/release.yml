@@ -72,9 +72,9 @@ jobs:
           $inno = "${{ steps.inno.outputs.dir }}"
           $script = Join-Path $env:GITHUB_WORKSPACE 'packaging\windows\build-installer.ps1'
           if ($pfx) {
-            & $script -QtDir $qt -Generator 'Visual Studio 17 2022' -InnoDir $inno -Sign -PfxPath $pfx -RequirePortable
+            & $script -QtDir $qt -Generator 'Visual Studio 17 2022' -InnoDir $inno -Sign -PfxPath $pfx
           } else {
-            & $script -QtDir $qt -Generator 'Visual Studio 17 2022' -InnoDir $inno -RequirePortable
+            & $script -QtDir $qt -Generator 'Visual Studio 17 2022' -InnoDir $inno
           }
 
       - name: Remove the certificate from the runner
