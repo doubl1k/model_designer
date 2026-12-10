@@ -1,0 +1,461 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D Constructor: Класс TorusRequest</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D Constructor
+   </div>
+   <div id="projectbrief">Редактор 3D-сцены (C++ / Qt 6)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_torus_request.html','','class_torus_request-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс TorusRequest</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+Граф наследования:TorusRequest:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_torus_request.png" usemap="#TorusRequest_map" alt=""/>
+  <map id="TorusRequest_map" name="TorusRequest_map">
+<area href="class_request.html" alt="Request" shape="rect" coords="0,0,88,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a1571d8d23440ca0b05de0a2bf746b3e1" id="r_a1571d8d23440ca0b05de0a2bf746b3e1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1571d8d23440ca0b05de0a2bf746b3e1">TorusRequest</a> (std::optional&lt; float &gt; bigR=std::nullopt, std::optional&lt; float &gt; smallR=std::nullopt, std::optional&lt; int &gt; segments=std::nullopt, std::optional&lt; int &gt; sides=std::nullopt, std::optional&lt; <a class="el" href="struct_vec3.html">Vec3</a> &gt; coordinates=std::nullopt, std::optional&lt; <a class="el" href="struct_vec3.html">Vec3</a> &gt; rotation=std::nullopt, std::optional&lt; <a class="el" href="struct_vec3.html">Vec3</a> &gt; rotationSpeed=std::nullopt, std::optional&lt; <a class="el" href="struct_vec4.html">Vec4</a> &gt; color=std::nullopt)</td></tr>
+<tr class="memitem:a598fb59a2db3ce5a25a0b90aa9f9e359" id="r_a598fb59a2db3ce5a25a0b90aa9f9e359"><td class="memItemLeft">RequestType&#160;</td><td class="memItemRight"><a class="el" href="#a598fb59a2db3ce5a25a0b90aa9f9e359">type</a> () const override</td></tr>
+<tr class="memitem:aae167e7e786c3cc931b008abae7c6d64" id="r_aae167e7e786c3cc931b008abae7c6d64"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#aae167e7e786c3cc931b008abae7c6d64">typeName</a> () const override</td></tr>
+<tr class="memitem:a921a8989e0c8ac1df22905040cae9822" id="r_a921a8989e0c8ac1df22905040cae9822"><td class="memItemLeft">std::vector&lt; <a class="el" href="struct_property_desc.html">PropertyDesc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a921a8989e0c8ac1df22905040cae9822">shapeProperties</a> () const override</td></tr>
+<tr class="inherit_header pub_methods_class_request"><td colspan="2">Открытые члены унаследованные от <a class="el" href="class_request.html">Request</a></td></tr>
+<tr class="memitem:aab63dc1ddbf554ef6e511915566d3f94 pub_methods_class_request" id="r_aab63dc1ddbf554ef6e511915566d3f94"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#aab63dc1ddbf554ef6e511915566d3f94">id</a> () const</td></tr>
+<tr class="memitem:ae56ae3b670fbb7992b42de9ec9969b49 pub_methods_class_request" id="r_ae56ae3b670fbb7992b42de9ec9969b49"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#ae56ae3b670fbb7992b42de9ec9969b49">version</a> () const</td></tr>
+<tr class="memitem:a22d3b6bc50d8af1527080a7d72da6c27 pub_methods_class_request" id="r_a22d3b6bc50d8af1527080a7d72da6c27"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#a22d3b6bc50d8af1527080a7d72da6c27">touch</a> ()</td></tr>
+<tr class="memitem:ab2741ce1d40096237c24eac855a0b860 pub_methods_class_request" id="r_ab2741ce1d40096237c24eac855a0b860"><td class="memItemLeft">std::vector&lt; <a class="el" href="struct_property_desc.html">PropertyDesc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#ab2741ce1d40096237c24eac855a0b860">properties</a> () const</td></tr>
+<tr class="memitem:aaef093e909c3df12cb7188ff8f259350 pub_methods_class_request" id="r_aaef093e909c3df12cb7188ff8f259350"><td class="memItemLeft">std::optional&lt; <a class="el" href="struct_property_desc.html">PropertyDesc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#aaef093e909c3df12cb7188ff8f259350">findProperty</a> (const std::string &amp;key) const</td></tr>
+<tr class="memitem:a9e600e3434511506dba08b656c2a59dc pub_methods_class_request" id="r_a9e600e3434511506dba08b656c2a59dc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#a9e600e3434511506dba08b656c2a59dc">getProperty</a> (const std::string &amp;key, <a class="el" href="struct_prop_value.html">PropValue</a> &amp;out) const</td></tr>
+<tr class="memitem:afaaa3b96c538c338b7926a84848a2b65 pub_methods_class_request" id="r_afaaa3b96c538c338b7926a84848a2b65"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#afaaa3b96c538c338b7926a84848a2b65">setProperty</a> (const std::string &amp;key, const <a class="el" href="struct_prop_value.html">PropValue</a> &amp;value)</td></tr>
+<tr class="memitem:a7bdefaf8806eef86e7ca514221f36236 pub_methods_class_request" id="r_a7bdefaf8806eef86e7ca514221f36236"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#a7bdefaf8806eef86e7ca514221f36236">geometryKey</a> () const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Открытые атрибуты</h2></td></tr>
+<tr class="memitem:a1806d3a3bd2fea8d4e33a7162133d19b" id="r_a1806d3a3bd2fea8d4e33a7162133d19b"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a1806d3a3bd2fea8d4e33a7162133d19b">R</a> = 1.4f</td></tr>
+<tr class="memitem:aa74b56679ea103ec1f874fd3776d2185" id="r_aa74b56679ea103ec1f874fd3776d2185"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#aa74b56679ea103ec1f874fd3776d2185">r</a> = 0.8f</td></tr>
+<tr class="memitem:ab4e7a7c60215e9c22c67df1964ca3c1c" id="r_ab4e7a7c60215e9c22c67df1964ca3c1c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab4e7a7c60215e9c22c67df1964ca3c1c">segments</a> = 32</td></tr>
+<tr class="memitem:a9300b51321a6ae49b6b41f013c7bc989" id="r_a9300b51321a6ae49b6b41f013c7bc989"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a9300b51321a6ae49b6b41f013c7bc989">sides</a> = 32</td></tr>
+<tr class="inherit_header pub_attribs_class_request"><td colspan="2">Открытые атрибуты унаследованные от <a class="el" href="class_request.html">Request</a></td></tr>
+<tr class="memitem:a2de7dc003d8b46c7eaa59d0b7a2ec0b7 pub_attribs_class_request" id="r_a2de7dc003d8b46c7eaa59d0b7a2ec0b7"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#a2de7dc003d8b46c7eaa59d0b7a2ec0b7">name</a></td></tr>
+<tr class="memitem:a3559d496b3bf4b291ef206ca96e3051b pub_attribs_class_request" id="r_a3559d496b3bf4b291ef206ca96e3051b"><td class="memItemLeft"><a class="el" href="struct_vec3.html">Vec3</a>&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#a3559d496b3bf4b291ef206ca96e3051b">coordinates</a></td></tr>
+<tr class="memitem:a53aea3afb3cf2aff42e1eff584dd088d pub_attribs_class_request" id="r_a53aea3afb3cf2aff42e1eff584dd088d"><td class="memItemLeft"><a class="el" href="struct_vec3.html">Vec3</a>&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#a53aea3afb3cf2aff42e1eff584dd088d">rotation</a></td></tr>
+<tr class="memitem:ae69e29d69278d8ffb1f73577f56cc574 pub_attribs_class_request" id="r_ae69e29d69278d8ffb1f73577f56cc574"><td class="memItemLeft"><a class="el" href="struct_vec3.html">Vec3</a>&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#ae69e29d69278d8ffb1f73577f56cc574">rotationSpeed</a></td></tr>
+<tr class="memitem:a80d73077fdf30ed7cdcd3504e319a37f pub_attribs_class_request" id="r_a80d73077fdf30ed7cdcd3504e319a37f"><td class="memItemLeft"><a class="el" href="struct_vec3.html">Vec3</a>&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#a80d73077fdf30ed7cdcd3504e319a37f">scale</a> {1.0f, 1.0f, 1.0f}</td></tr>
+<tr class="memitem:a1398c01be8cadd175853bf9316e0a7de pub_attribs_class_request" id="r_a1398c01be8cadd175853bf9316e0a7de"><td class="memItemLeft"><a class="el" href="struct_vec4.html">Vec4</a>&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#a1398c01be8cadd175853bf9316e0a7de">color</a> {1.0f, 1.0f, 1.0f, 1.0f}</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Защищенные члены</h2></td></tr>
+<tr class="memitem:a2866062b5c57af6b51efbcdb6255d38c" id="r_a2866062b5c57af6b51efbcdb6255d38c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2866062b5c57af6b51efbcdb6255d38c">getShapeProperty</a> (const std::string &amp;key, <a class="el" href="struct_prop_value.html">PropValue</a> &amp;out) const override</td></tr>
+<tr class="memitem:a3b462b25f41417b3897a69b4b962b822" id="r_a3b462b25f41417b3897a69b4b962b822"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3b462b25f41417b3897a69b4b962b822">setShapeProperty</a> (const std::string &amp;key, const <a class="el" href="struct_prop_value.html">PropValue</a> &amp;value) override</td></tr>
+<tr class="inherit_header pro_methods_class_request"><td colspan="2">Защищенные члены унаследованные от <a class="el" href="class_request.html">Request</a></td></tr>
+<tr class="memitem:ae67a9f73711d9c61d656dc77d0da6c35 pro_methods_class_request" id="r_ae67a9f73711d9c61d656dc77d0da6c35"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_request.html#ae67a9f73711d9c61d656dc77d0da6c35">Request</a> (std::optional&lt; <a class="el" href="struct_vec3.html">Vec3</a> &gt; coordinates, std::optional&lt; <a class="el" href="struct_vec3.html">Vec3</a> &gt; rotation, std::optional&lt; <a class="el" href="struct_vec3.html">Vec3</a> &gt; rotationSpeed, std::optional&lt; <a class="el" href="struct_vec4.html">Vec4</a> &gt; color, std::string name)</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock">
+<p class="definition">См. определение в файле <a class="el" href="_requests_8h_source.html">Requests.h</a> строка <a class="el" href="_requests_8h_source.html#l00165">165</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a1571d8d23440ca0b05de0a2bf746b3e1" name="a1571d8d23440ca0b05de0a2bf746b3e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1571d8d23440ca0b05de0a2bf746b3e1">&#9670;&#160;</a></span>TorusRequest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TorusRequest::TorusRequest </td>
+          <td>(</td>
+          <td class="paramtype">std::optional&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>bigR</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::nullopt</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>smallR</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::nullopt</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>segments</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::nullopt</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>sides</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::nullopt</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; <a class="el" href="struct_vec3.html">Vec3</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>coordinates</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::nullopt</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; <a class="el" href="struct_vec3.html">Vec3</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>rotation</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::nullopt</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; <a class="el" href="struct_vec3.html">Vec3</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>rotationSpeed</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::nullopt</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; <a class="el" href="struct_vec4.html">Vec4</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>color</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::nullopt</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_requests_8cpp_source.html">Requests.cpp</a> строка <a class="el" href="_requests_8cpp_source.html#l00051">51</a></p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a2866062b5c57af6b51efbcdb6255d38c" name="a2866062b5c57af6b51efbcdb6255d38c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2866062b5c57af6b51efbcdb6255d38c">&#9670;&#160;</a></span>getShapeProperty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TorusRequest::getShapeProperty </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_prop_value.html">PropValue</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="class_request.html">Request</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_requests_8cpp_source.html">Requests.cpp</a> строка <a class="el" href="_requests_8cpp_source.html#l00255">255</a></p>
+
+</div>
+</div>
+<a id="a3b462b25f41417b3897a69b4b962b822" name="a3b462b25f41417b3897a69b4b962b822"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b462b25f41417b3897a69b4b962b822">&#9670;&#160;</a></span>setShapeProperty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TorusRequest::setShapeProperty </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_prop_value.html">PropValue</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="class_request.html">Request</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_requests_8cpp_source.html">Requests.cpp</a> строка <a class="el" href="_requests_8cpp_source.html#l00263">263</a></p>
+
+</div>
+</div>
+<a id="a921a8989e0c8ac1df22905040cae9822" name="a921a8989e0c8ac1df22905040cae9822"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a921a8989e0c8ac1df22905040cae9822">&#9670;&#160;</a></span>shapeProperties()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="struct_property_desc.html">PropertyDesc</a> &gt; TorusRequest::shapeProperties </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="class_request.html">Request</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_requests_8cpp_source.html">Requests.cpp</a> строка <a class="el" href="_requests_8cpp_source.html#l00251">251</a></p>
+
+</div>
+</div>
+<a id="a598fb59a2db3ce5a25a0b90aa9f9e359" name="a598fb59a2db3ce5a25a0b90aa9f9e359"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a598fb59a2db3ce5a25a0b90aa9f9e359">&#9670;&#160;</a></span>type()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">RequestType TorusRequest::type </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="class_request.html">Request</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_requests_8h_source.html">Requests.h</a> строка <a class="el" href="_requests_8h_source.html#l00179">179</a></p>
+
+</div>
+</div>
+<a id="aae167e7e786c3cc931b008abae7c6d64" name="aae167e7e786c3cc931b008abae7c6d64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae167e7e786c3cc931b008abae7c6d64">&#9670;&#160;</a></span>typeName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * TorusRequest::typeName </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="class_request.html">Request</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_requests_8h_source.html">Requests.h</a> строка <a class="el" href="_requests_8h_source.html#l00180">180</a></p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a1806d3a3bd2fea8d4e33a7162133d19b" name="a1806d3a3bd2fea8d4e33a7162133d19b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1806d3a3bd2fea8d4e33a7162133d19b">&#9670;&#160;</a></span>R</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float TorusRequest::R = 1.4f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_requests_8h_source.html">Requests.h</a> строка <a class="el" href="_requests_8h_source.html#l00167">167</a></p>
+
+</div>
+</div>
+<a id="aa74b56679ea103ec1f874fd3776d2185" name="aa74b56679ea103ec1f874fd3776d2185"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa74b56679ea103ec1f874fd3776d2185">&#9670;&#160;</a></span>r</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float TorusRequest::r = 0.8f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_requests_8h_source.html">Requests.h</a> строка <a class="el" href="_requests_8h_source.html#l00168">168</a></p>
+
+</div>
+</div>
+<a id="ab4e7a7c60215e9c22c67df1964ca3c1c" name="ab4e7a7c60215e9c22c67df1964ca3c1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4e7a7c60215e9c22c67df1964ca3c1c">&#9670;&#160;</a></span>segments</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int TorusRequest::segments = 32</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_requests_8h_source.html">Requests.h</a> строка <a class="el" href="_requests_8h_source.html#l00169">169</a></p>
+
+</div>
+</div>
+<a id="a9300b51321a6ae49b6b41f013c7bc989" name="a9300b51321a6ae49b6b41f013c7bc989"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9300b51321a6ae49b6b41f013c7bc989">&#9670;&#160;</a></span>sides</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int TorusRequest::sides = 32</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_requests_8h_source.html">Requests.h</a> строка <a class="el" href="_requests_8h_source.html#l00170">170</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/core/<a class="el" href="_requests_8h_source.html">Requests.h</a></li>
+<li>src/core/<a class="el" href="_requests_8cpp_source.html">Requests.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_torus_request.html">TorusRequest</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

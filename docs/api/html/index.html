@@ -1,0 +1,214 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>3D Constructor: 3D Constructor</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">3D Constructor
+   </div>
+   <div id="projectbrief">Редактор 3D-сцены (C++ / Qt 6)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">3D Constructor </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md__r_e_a_d_m_e"></a></p>
+<p>Редактор 3D-сцены на C++17 / Qt 6 / QML / OpenGL. Фигуры (куб, сфера, цилиндр, тор, 2D-звезда) выбираются и перемещаются мышью, свойства правятся в панели справа, есть отмена/повтор и версионированный JSON-формат.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Возможности</h1>
+<ul>
+<li>Встроенный вьюпорт: орбитальная камера, выбор фигур через ID-буфер, перетаскивание в плоскости или вдоль оси X/Y/Z.</li>
+<li>Динамическая панель свойств, построенная из описаний свойств (<span class="tt"><a class="el" href="struct_property_desc.html">PropertyDesc</a></span>).</li>
+<li>Undo/Redo для создания, удаления, правки свойств, перетаскивания и импорта.</li>
+<li>Сохранение в JSON v1; импорт старых <span class="tt">.csv</span> / <span class="tt">.txt</span>.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Зависимости</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Компонент  </th><th class="markdownTableHeadNone">Версия  </th><th class="markdownTableHeadNone">Нужен для  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">CMake  </td><td class="markdownTableBodyNone">3.21+  </td><td class="markdownTableBodyNone">сборка  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Компилятор C++17  </td><td class="markdownTableBodyNone">MSVC 2022 / GCC 9+ / Clang 10+  </td><td class="markdownTableBodyNone">сборка  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Qt 6 (Core, Gui, Qml, Quick, QuickControls2, OpenGL)  </td><td class="markdownTableBodyNone">6.5+  </td><td class="markdownTableBodyNone">приложение  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Драйвер OpenGL  </td><td class="markdownTableBodyNone">3.3 (или 3.0 с GLSL 130)  </td><td class="markdownTableBodyNone">запуск  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Сборка и запуск</h1>
+<div class="fragment"><div class="line">cmake -S . -B build -DCMAKE_PREFIX_PATH=/path/to/Qt/6.x/&lt;kit&gt;</div>
+<div class="line">cmake --build build</div>
+<div class="line">./build/ve_course            # на Windows: build\Debug\ve_course.exe</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Управление</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Действие  </th><th class="markdownTableHeadNone">Ввод  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Вращение / сдвиг / зум  </td><td class="markdownTableBodyNone">ПКМ / СКМ / колесо  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Выбор и перетаскивание  </td><td class="markdownTableBodyNone">ЛКМ; с зажатой X, Y или Z — вдоль оси; Esc — отмена  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Удалить, навести камеру  </td><td class="markdownTableBodyNone">Del, F  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Отмена / повтор  </td><td class="markdownTableBodyNone">Ctrl+Z / Ctrl+Shift+Z  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Открыть / сохранить  </td><td class="markdownTableBodyNone">Ctrl+O / Ctrl+S  </td></tr>
+</table>
+<p>Клик в пустое место показывает свойства сцены (фон, свет, сетка).</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Структура</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Каталог  </th><th class="markdownTableHeadNone">Содержимое  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">src/core</span>  </td><td class="markdownTableBodyNone">ядро без Qt: фигуры, <span class="tt"><a class="el" href="class_scene.html">Scene</a></span>, <span class="tt"><a class="el" href="class_undo_stack.html" title="Стек отмены/повтора с лимитом, слиянием команд и отметкой «чистого» состояния.">UndoStack</a></span>, <span class="tt"><a class="el" href="class_editor_view_model.html">EditorViewModel</a></span>, камера, JSON  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">src/gl</span>  </td><td class="markdownTableBodyNone">обёртки OpenGL, <span class="tt">SceneRenderer</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">src/ui</span>  </td><td class="markdownTableBodyNone">мост к QML, модели списков, <span class="tt">SceneViewport</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">qml</span>  </td><td class="markdownTableBodyNone">интерфейс  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">shaders</span>  </td><td class="markdownTableBodyNone">GLSL-шейдеры  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">tests</span>  </td><td class="markdownTableBodyNone">тесты ядра  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">docs</span>  </td><td class="markdownTableBodyNone">документация (см. ниже)  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Документация</h1>
+<ul>
+<li>Полное описание</li>
+<li>Глоссарий</li>
+<li>Целевые аудитории и карта документации</li>
+<li>Аудит документации</li>
+<li>Как улучшить комментарии в коде</li>
+<li>Список изменений · Участие в проекте</li>
+<li>API-справочник генерируется из кода: <span class="tt">doxygen Doxyfile</span> → <span class="tt">docs/api/html/index.html</span></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+Известные ограничения</h1>
+<ul>
+<li>Нет гизмо со стрелками; масштаб задаётся числами.</li>
+<li>Выбирается одна фигура; маркер света мышью не выбирается.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+Лицензия</h1>
+<p>[MIT](LICENSE) </p>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
