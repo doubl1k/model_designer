@@ -17,7 +17,7 @@ param(
     [string]$PfxPath     = "$PSScriptRoot\cert\ve-codesign.pfx",
     [string]$PfxPassword = $env:VE_PFX_PASSWORD,
     [string]$TimestampUrl = "http://timestamp.digicert.com",
-    [switch]$RequirePortable
+    [switch]$RequirePortable                                 # Оставлен для совместимости, но больше не используется
 )
 $ErrorActionPreference = 'Stop'
 
@@ -99,19 +99,10 @@ if ($Sign) {
     Sign-File $setup
 }
 
-$portable = Join-Path $root "dist\installer\3DConstructor-Portable-$version.exe"
-$sevenZip = @((Get-Command 7z -ErrorAction SilentlyContinue).Source, "$env:ProgramFiles\7-Zip\7z.exe") |
-            Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
-if ($sevenZip) {
-    if (Test-Path $portable) { Remove-Item $portable -Force }
-    Invoke-Step 'Самораспаковывающийся архив' { & $sevenZip a -mx=9 -sfx7z.sfx $portable "$dist\*" | Out-Null }
-    if ($Sign) { Sign-File $portable }
-} elseif ($RequirePortable) {
-    throw 'Не найден 7-Zip'
-} else {
-    Write-Warning '7-Zip не найден, самораспаковывающийся архив пропущен'
-}
+# 6. Портативная версия (временно отключена из-за проблем с 7z.sfx на CI)
+Write-Warning 'Создание портативной версии пропущено (отключено в скрипте сборки)'
 
+# 7. Контрольные суммы
 $sums = Get-ChildItem (Join-Path $root 'dist\installer') -Filter *.exe | ForEach-Object {
     '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name
 }
