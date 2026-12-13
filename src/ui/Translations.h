@@ -6,7 +6,6 @@
 
 #include "core/Message.h"
 
-// Ключи ядра -> переведённые строки. Исходный язык каталога - английский.
 namespace translations {
 
 QString text(const std::string& key);

@@ -74,7 +74,6 @@ compile_commands.json
 
 # Directories
 todo/
-tests/
 .qtcreator/
 
 # Build outputs and secrets
