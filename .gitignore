@@ -75,6 +75,7 @@ compile_commands.json
 # Directories
 todo/
 .qtcreator/
+scenes/
 
 # Build outputs and secrets
 dist/

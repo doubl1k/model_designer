@@ -31,6 +31,13 @@ add_library(ve_core STATIC
 )
 target_include_directories(ve_core PUBLIC src/core)
 
+option(VE_BUILD_TOOLS "Build command-line tools" OFF)
+if(VE_BUILD_TOOLS)
+    add_executable(ve_scene_tool tools/ve_scene_tool.cpp)
+    target_link_libraries(ve_scene_tool PRIVATE ve_core)
+    target_compile_definitions(ve_scene_tool PRIVATE VE_TOOL_VERSION="${PROJECT_VERSION}")
+endif()
+
 # тесты ядра (cmake -DVE_BUILD_APP=OFF -DVE_BUILD_TESTS=ON)
 option(VE_BUILD_TESTS "Build core unit tests" OFF)
 if(VE_BUILD_TESTS)
